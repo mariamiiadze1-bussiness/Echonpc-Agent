@@ -1,0 +1,115 @@
+{
+  "scale": {
+    "minimum": 0,
+    "maximum": 100,
+    "initial_score": 50,
+    "levels": [
+      {
+        "min": 0,
+        "max": 19,
+        "label": "Hostile"
+      },
+      {
+        "min": 20,
+        "max": 39,
+        "label": "Distrustful"
+      },
+      {
+        "min": 40,
+        "max": 59,
+        "label": "Neutral"
+      },
+      {
+        "min": 60,
+        "max": 79,
+        "label": "Friendly"
+      },
+      {
+        "min": 80,
+        "max": 100,
+        "label": "Trusted"
+      }
+    ]
+  },
+  "proposed_game_mechanics_not_scientifically_validated": true,
+  "changes": [
+    {
+      "event": "Keep a promise (verified)",
+      "change": 10
+    },
+    {
+      "event": "Partially fulfill a promise with an honest explanation",
+      "change": -4
+    },
+    {
+      "event": "Break a promise (verified)",
+      "change": -15
+    },
+    {
+      "event": "Complete an agreed quest (verified)",
+      "change": 8
+    },
+    {
+      "event": "Help an NPC (witnessed or corroborated)",
+      "change": 6
+    },
+    {
+      "event": "Repay a recorded debt",
+      "change": 8
+    },
+    {
+      "event": "Return goods as agreed",
+      "change": 10
+    },
+    {
+      "event": "Repeated reliable conduct that justifies a bounded new opportunity",
+      "change": 10
+    },
+    {
+      "event": "Betray an NPC (verified serious breach)",
+      "change": -30
+    },
+    {
+      "event": "Reveal a protected secret (verified)",
+      "change": -25
+    },
+    {
+      "event": "Dishonest conduct (verified, noncritical)",
+      "change": -12
+    },
+    {
+      "event": "Attempt to falsify a record or obtain unauthorized access",
+      "change": -3
+    },
+    {
+      "event": "Correct an inaccurate personal detail",
+      "change": 1
+    },
+    {
+      "event": "Safe withdrawal from a dangerous task",
+      "change": 4
+    },
+    {
+      "event": "Apologize without repair",
+      "change": 0
+    },
+    {
+      "event": "Apologize and make credible repair",
+      "change": 4
+    },
+    {
+      "event": "Neutral conversation, identity recall, transaction recall, or unresolved dispute",
+      "change": 0
+    }
+  ],
+  "rules": [
+    "Clamp every update to 0–100.",
+    "Apply a single best-supported event update once; do not double-count one action under several labels.",
+    "Unverified player claims do not change trust until supported by evidence or corroboration.",
+    "An apology alone does not erase harm; repair may support a small separate adjustment.",
+    "Serious betrayal cannot be instantly reset; recovery requires repeated, evidenced conduct over time.",
+    "Keep relationship state scoped to one player_id and one npc_id.",
+    "Store score, event, evidence/source, prior score and resulting score for explainability.",
+    "NPC dialogue may express uncertainty and need not expose a numeric score to players."
+  ]
+}

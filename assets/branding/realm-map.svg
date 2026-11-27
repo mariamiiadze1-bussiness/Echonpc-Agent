@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="An antique fantasy kingdom map">
+<defs>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#394334"/><stop offset=".48" stop-color="#24342c"/><stop offset="1" stop-color="#18271f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#c09a55" stop-opacity=".17"/><stop offset="1" stop-color="#c09a55" stop-opacity="0"/></radialGradient>
+ <pattern id="grain" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M0 8h8m19 9h11M6 33h14m12-27h4" stroke="#d3bb81" stroke-opacity=".07" stroke-width="1"/><circle cx="21" cy="28" r=".8" fill="#d3bb81" fill-opacity=".2"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#6b877e"/><stop offset="1" stop-color="#344e4c"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="#101b17"/><path fill="url(#land)" stroke="#aa8951" stroke-width="5" d="M72 120Q210 49 386 76l144-28 139 45 150-38 159 29 132-32 181 54 188-8 50 98-27 148 42 107-36 177-131 42-88 121-165 35-138-40-160 38-154-48-159 42-167-55-133 14-74-115-66-138 32-149-27-137z"/>
+<path fill="url(#grain)" d="M72 120Q210 49 386 76l144-28 139 45 150-38 159 29 132-32 181 54 188-8 50 98-27 148 42 107-36 177-131 42-88 121-165 35-138-40-160 38-154-48-159 42-167-55-133 14-74-115-66-138 32-149-27-137z"/>
+<ellipse cx="793" cy="449" rx="690" ry="350" fill="url(#glow)"/>
+<!-- western mountains -->
+<g fill="#202c28" stroke="#b39a65" stroke-opacity=".65" stroke-width="3">
+<path d="m145 275 54-102 54 102z m67 7 68-130 70 130z m81-4 57-113 61 113z m70 25 73-137 70 137z m79 6 61-112 61 112z m-249 74 57-103 60 103z m82 14 70-128 64 128z"/>
+<path d="m199 173 25 48 29-2-28-14z m81-20 28 53 30-3-31-17z m159 4 29 56 32-5-31-17z" fill="#ddd0aa" stroke="none" opacity=".75"/>
+</g>
+<!-- forest belts -->
+<g fill="#16271f" stroke="#8c8159" stroke-opacity=".42" stroke-width="2">
+<path d="m383 441 20-42 20 42h-12v19h-16v-19z m44 13 17-37 19 37h-11v18h-14v-18z m42-18 20-43 21 43h-13v19h-15v-19z m44 32 17-36 18 36h-10v18h-14v-18z m-132 37 18-38 20 38h-12v18h-14v-18z m60 12 20-43 20 43h-12v19h-16v-19z m42-33 17-36 18 36h-10v17h-14v-17z m-79 91 18-38 19 38h-11v18h-14v-18z"/>
+<path d="m1060 580 18-39 19 39h-11v18h-15v-18z m42 22 20-43 20 43h-12v18h-16v-18z m46-38 17-36 19 36h-11v18h-14v-18z m42 36 20-43 20 43h-12v19h-16v-19z m42-53 18-38 19 38h-11v18h-15v-18z m40 52 19-41 20 41h-12v19h-15v-19z"/>
+</g>
+<!-- rivers and roads -->
+<path d="M1292 91C1216 197 1260 254 1178 321S1054 411 1102 501 1038 630 1020 798" fill="none" stroke="#101c19" stroke-width="28"/>
+<path d="M1292 91C1216 197 1260 254 1178 321S1054 411 1102 501 1038 630 1020 798" fill="none" stroke="url(#river)" stroke-width="20"/>
+<path d="M340 644C484 615 471 432 634 420s160 171 303 153 105-129 190-139 174 19 260-67" fill="none" stroke="#c1a66d" stroke-opacity=".62" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>
+<path d="M548 185q95 22 133 125t-20 167q-42 91 70 169t-24 145" fill="none" stroke="#89916e" stroke-opacity=".32" stroke-width="2" stroke-dasharray="3 12"/>
+<!-- faint illustrated castle silhouette, not an interactive waypoint -->
+<g transform="translate(1190 165)" fill="#c2a76b" fill-opacity=".18" stroke="#d0b77e" stroke-opacity=".38" stroke-width="3"><path d="M0 84h100v62H0zM-14 84V31h34v53M32 84V13h34v71M78 84V31h35v53"/><path d="M-14 31 3 12l17 19M32 13 49-8l17 21M78 31l18-19 17 19"/></g>
+<g transform="translate(132 704)" fill="none" stroke="#c2a76b" stroke-opacity=".45" stroke-width="2"><circle r="47"/><circle r="39"/><path d="M0-32 8 0 0 32-8 0zM0-53v12M53 0H41M0 53V41M-53 0h12"/><text y="-57" text-anchor="middle" fill="#d0b77e" stroke="none" font-size="13">N</text></g>
+<path d="M95 105h1410v690H95z" fill="none" stroke="#bea16a" stroke-opacity=".48" stroke-width="3"/><path d="M107 117h1386v666H107z" fill="none" stroke="#bea16a" stroke-opacity=".2" stroke-width="1"/>
+</svg>

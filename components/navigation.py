@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import base64
+import html
+from pathlib import Path
+
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+DESTINATIONS = {
+    "Merchant’s Tavern": ("merchant_01", "NPC Interaction Room"),
+    "Knight’s Castle": ("knight_01", "NPC Interaction Room"),
+    "Mage’s Tower": ("mage_01", "NPC Interaction Room"),
+    "Memory Archive": (None, "Memory Journal"),
+    "Realm Entrance": (None, "Opening"),
+}
+
+
+def go(page: str) -> None:
+    st.session_state.page = page
+
+
+def travel_to(destination: str) -> None:
+    npc_id, page = DESTINATIONS[destination]
+    st.session_state.map_selected = destination
+    if npc_id:
+        st.session_state.selected_npc = npc_id
+    st.session_state.page = page
+
+
+def reset_temporary_state() -> None:
+    """Clear navigation-only state; persisted messages are managed by the database."""
+    st.session_state.player = None
+    st.session_state.selected_npc = "merchant_01"
+    st.session_state.send_feedback = ""
+    st.session_state.page = "Opening"
+    for key in ("entry_alias", "entry_email", "journal_demo", "journal_npc", "journal_category", "journal_search"):
+        st.session_state.pop(key, None)
+
+
+def render_navigation() -> None:
+    logo = ROOT / "assets" / "branding" / "emblem.svg"
+    logo_uri = "data:image/svg+xml;base64," + base64.b64encode(logo.read_bytes()).decode("ascii") if logo.exists() else ""
+    left, right = st.columns([1.15, 3.85], vertical_alignment="center")
+    with left:
+        st.markdown(f'<div class="brand-lockup"><img src="{logo_uri}" alt=""><span>Echo<span class="brand-gold">NPC</span><small>Every choice leaves an echo</small></span></div>', unsafe_allow_html=True)
+    with right:
+        items = [("⌖", "World Map", "World Map"), ("⌘", "Archive", "Memory Journal"), ("♙", "Profile", "Player Profile"), ("✧", "About", "About EchoNPC"), ("⚙", "Settings", "Settings")]
+        cols = st.columns(len(items), gap="small")
+        for col, (icon, label, page) in zip(cols, items):
+            with col:
+                st.button(f"{icon}  {label}", key=f"nav_{page}", type="primary" if st.session_state.page == page else "secondary", on_click=go, args=(page,), width="stretch")
+    player = st.session_state.get("player")
+    if player:
+        alias = html.escape(str(player.get("alias", "Wanderer")))
+        st.markdown(f'<div class="session-ribbon"><span>✦ &nbsp; TRAVELER &nbsp; {alias}</span><span>AUTHENTICATED · MEMORIES SAVED BY NPC</span></div>', unsafe_allow_html=True)
+
+
+def render_scene_fade() -> None:
+    st.markdown('<div class="scene-fade" aria-hidden="true"></div>', unsafe_allow_html=True)
+
+
+def render_footer() -> None:
+    st.markdown('<footer class="game-footer"><span>ECHONPC · A MEMORY SYSTEM PROTOTYPE</span><span>AI and storage require configured Groq and Supabase credentials.</span></footer>', unsafe_allow_html=True)

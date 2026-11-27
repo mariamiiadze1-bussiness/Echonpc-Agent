@@ -66,4 +66,3 @@ These are offline structural/unit checks. Live Auth, database and Groq behavior 
 - Trust is a fictional mechanic, not a psychological measure.
 - Model output is validated before storage, but an LLM can still produce poor dialogue. Complete the held-out evaluation and human review before relying on the prototype in a study or public demo.
 - No live service credentials are part of this repository. Live end-to-end testing and hosted deployment are not claimed as completed.
-

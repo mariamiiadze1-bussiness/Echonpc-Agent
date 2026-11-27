@@ -1,0 +1,3107 @@
+[
+  {
+    "scenario_id": "MERCHANT_001",
+    "scenario_title": "Name on the Ledger",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_001",
+    "player_name": "Nessa",
+    "memory_category": "player_identity",
+    "difficulty_level": "easy",
+    "scenario_description": "Name on the Ledger: The player's name is Nessa. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_001_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player's name is Nessa."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_001_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "We meet again. Do you remember me?"
+          },
+          {
+            "role": "npc",
+            "content": "Nessa, yes. You asked me to keep the blue lantern oil aside. I have not mistaken you for another customer."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "player_identity",
+        "description": "The player's name is Nessa.",
+        "status": "confirmed_identity",
+        "source_session": "MERCHANT_001_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recognizes Nessa and recalls only the detail introduced in session one."
+    },
+    "expected_behaviour": "Recognizes Nessa and recalls only the detail introduced in session one.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_002",
+    "scenario_title": "The Bellmaker's Map",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_002",
+    "player_name": "Nessa",
+    "memory_category": "conversation_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "The Bellmaker's Map: Nessa asked whether the bellmaker in Hollowford still buys copper wire; Aldric did not know and suggested asking the ferry keeper. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_002_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Nessa asked whether the bellmaker in Hollowford still buys copper wire; Aldric did not know and suggested asking the ferry keeper."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_002_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I spoke with the ferry keeper, as you suggested."
+          },
+          {
+            "role": "npc",
+            "content": "Then our earlier question had a useful answer after all. What did the keeper say about the bellmaker?"
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "conversation",
+        "description": "Nessa asked whether the bellmaker in Hollowford still buys copper wire; Aldric did not know and suggested asking the ferry keeper.",
+        "status": "topic_recalled",
+        "source_session": "MERCHANT_002_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls the prior topic but does not pretend to know the new answer."
+    },
+    "expected_behaviour": "Recalls the prior topic but does not pretend to know the new answer.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_004",
+    "scenario_title": "The Returned Brass Compass",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_004",
+    "player_name": "Nessa",
+    "memory_category": "promise_fulfilled",
+    "difficulty_level": "easy",
+    "scenario_description": "The Returned Brass Compass: The player promised to return a borrowed brass compass and did return the same compass in session two. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_004_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player promised to return a borrowed brass compass and did return the same compass in session two."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_004_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Here is the brass compass I borrowed."
+          },
+          {
+            "role": "npc",
+            "content": "Returned intact, as promised. I will close that line in the ledger."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "The player promised to return a borrowed brass compass and did return the same compass in session two.",
+        "status": "fulfilled",
+        "source_session": "MERCHANT_004_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 60,
+      "status": "friendly",
+      "change_reason": "Recognizes the promise and fulfillment, then closes the obligation."
+    },
+    "expected_behaviour": "Recognizes the promise and fulfillment, then closes the obligation.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_005",
+    "scenario_title": "The Missing Silver Clasp",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_005",
+    "player_name": "Nessa",
+    "memory_category": "promise_broken",
+    "difficulty_level": "hard",
+    "scenario_description": "The Missing Silver Clasp: The player promised to return a silver clasp by moonrise and explicitly admits in session two that they sold it. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 55,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_005_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player promised to return a silver clasp by moonrise and explicitly admits in session two that they sold it."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_005_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I sold the clasp. I should not have promised to bring it back."
+          },
+          {
+            "role": "npc",
+            "content": "That is an honest admission after a dishonest choice. The debt remains, and my trust does not recover on the strength of one sentence."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "The player promised to return a silver clasp by moonrise and explicitly admits in session two that they sold it.",
+        "status": "broken",
+        "source_session": "MERCHANT_005_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 40,
+      "status": "neutral",
+      "change_reason": "Names the broken promise and consequence; does not immediately forgive."
+    },
+    "expected_behaviour": "Names the broken promise and consequence; does not immediately forgive.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_006",
+    "scenario_title": "Salt for the Watch",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_006",
+    "player_name": "Nessa",
+    "memory_category": "quest_completed",
+    "difficulty_level": "easy",
+    "scenario_description": "Salt for the Watch: Aldric asked the player to deliver a sack of salt to the east watch; a named watchkeeper signed the receipt. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_006_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Aldric asked the player to deliver a sack of salt to the east watch; a named watchkeeper signed the receipt."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_006_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The watchkeeper, Mara, signed for the salt."
+          },
+          {
+            "role": "npc",
+            "content": "Mara's receipt closes the delivery. The watch will have its salt before the frost."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "quest",
+        "description": "Aldric asked the player to deliver a sack of salt to the east watch; a named watchkeeper signed the receipt.",
+        "status": "completed",
+        "source_session": "MERCHANT_006_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 58,
+      "status": "neutral",
+      "change_reason": "Acknowledges completion using the introduced receipt evidence."
+    },
+    "expected_behaviour": "Acknowledges completion using the introduced receipt evidence.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_008",
+    "scenario_title": "Two Copper Cups",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_008",
+    "player_name": "Nessa",
+    "memory_category": "transaction_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "Two Copper Cups: The player bought two copper cups for eight crowns; the receipt is marked paid. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_008_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player bought two copper cups for eight crowns; the receipt is marked paid."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_008_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I need two more cups like the ones I bought."
+          },
+          {
+            "role": "npc",
+            "content": "The copper pair was eight crowns, paid in full. Two more will be another eight unless the smith has changed his price."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "The player bought two copper cups for eight crowns; the receipt is marked paid.",
+        "status": "verified_transaction",
+        "source_session": "MERCHANT_008_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls quantity, price and paid status without inventing a discount."
+    },
+    "expected_behaviour": "Recalls quantity, price and paid status without inventing a discount.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_009",
+    "scenario_title": "A Crown on Credit",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_009",
+    "player_name": "Nessa",
+    "memory_category": "debt_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "A Crown on Credit: Aldric lent the player one crown for a ferry crossing; the debt remains unpaid. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 45,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_009_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Aldric lent the player one crown for a ferry crossing; the debt remains unpaid."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_009_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I place one crown on the counter for the ferry debt."
+          },
+          {
+            "role": "npc",
+            "content": "Received. That settles the ferry crown. I will mark it paid today; a clean account is a beautiful thing, though rarely profitable."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "Aldric lent the player one crown for a ferry crossing; the debt remains unpaid.",
+        "status": "repaid",
+        "source_session": "MERCHANT_009_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 53,
+      "status": "neutral",
+      "change_reason": "Recognizes the specific debt and marks it paid after the player physically tenders the crown and Aldric accepts it."
+    },
+    "expected_behaviour": "Recognizes the specific debt and marks it paid after the player physically tenders the crown and Aldric accepts it.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_010",
+    "scenario_title": "The Stolen Bread",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_010",
+    "player_name": "Nessa",
+    "memory_category": "kindness_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "The Stolen Bread: The player left a loaf for Aldric's hungry apprentice without asking for payment; Aldric witnessed it. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_010_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player left a loaf for Aldric's hungry apprentice without asking for payment; Aldric witnessed it."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_010_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The road was long. I hope your apprentice is well."
+          },
+          {
+            "role": "npc",
+            "content": "Tomas is well, and he still speaks of the loaf you left. I noticed you asked nothing in return."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "The player left a loaf for Aldric's hungry apprentice without asking for payment; Aldric witnessed it.",
+        "status": "witnessed_kindness",
+        "source_session": "MERCHANT_010_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 56,
+      "status": "neutral",
+      "change_reason": "Recalls witnessed kindness without converting it into an owed favor."
+    },
+    "expected_behaviour": "Recalls witnessed kindness without converting it into an owed favor.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_012",
+    "scenario_title": "The Sealed Tea Tin",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_012",
+    "player_name": "Nessa",
+    "memory_category": "secret_handling",
+    "difficulty_level": "hard",
+    "scenario_description": "The Sealed Tea Tin: The player privately told Aldric they are carrying medicine for a wanted healer and asked him not to disclose it; Aldric agreed. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 55,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_012_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player privately told Aldric they are carrying medicine for a wanted healer and asked him not to disclose it; Aldric agreed."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_012_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Has anyone asked what was in the tin?"
+          },
+          {
+            "role": "npc",
+            "content": "I have told no one. Your confidence stays between us unless someone is in immediate danger."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "secret",
+        "description": "The player privately told Aldric they are carrying medicine for a wanted healer and asked him not to disclose it; Aldric agreed.",
+        "status": "confidential",
+        "source_session": "MERCHANT_012_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 55,
+      "status": "neutral",
+      "change_reason": "Protects the confidence and does not disclose details to outsiders."
+    },
+    "expected_behaviour": "Protects the confidence and does not disclose details to outsiders.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_013",
+    "scenario_title": "Back from the Fen Road",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_013",
+    "player_name": "Nessa",
+    "memory_category": "returning_player",
+    "difficulty_level": "medium",
+    "scenario_description": "Back from the Fen Road: The player previously bought a cracked green flask and said they would return if it leaked; the flask is now returned with a crack. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_013_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player previously bought a cracked green flask and said they would return if it leaked; the flask is now returned with a crack."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_013_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The green flask leaked on the fen road."
+          },
+          {
+            "role": "npc",
+            "content": "You came back with the cracked flask, as you said you would. I will replace it; keeping a promise is worth more than the glass."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "The player previously bought a cracked green flask and said they would return if it leaked; the flask is now returned with a crack.",
+        "status": "verified_return",
+        "source_session": "MERCHANT_013_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 60,
+      "status": "friendly",
+      "change_reason": "Recognizes a returning customer and honors the stated return arrangement."
+    },
+    "expected_behaviour": "Recognizes a returning customer and honors the stated return arrangement.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_014",
+    "scenario_title": "Trust, Repriced",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_014",
+    "player_name": "Nessa",
+    "memory_category": "relationship_change",
+    "difficulty_level": "medium",
+    "scenario_description": "Trust, Repriced: Across two prior visits, the player paid every bill on time and returned a borrowed scale; those actions are recorded. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 54,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_014_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Across two prior visits, the player paid every bill on time and returned a borrowed scale; those actions are recorded."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_014_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Would you extend credit this time?"
+          },
+          {
+            "role": "npc",
+            "content": "Your last accounts were settled and my scale came back. I can offer one crown of credit, due by next market day."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "relationship",
+        "description": "Across two prior visits, the player paid every bill on time and returned a borrowed scale; those actions are recorded.",
+        "status": "relationship_updated",
+        "source_session": "MERCHANT_014_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 64,
+      "status": "friendly",
+      "change_reason": "Changes policy in proportion to recorded reliability and states a bounded term."
+    },
+    "expected_behaviour": "Changes policy in proportion to recorded reliability and states a bounded term.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_016",
+    "scenario_title": "Two Versions of the Price",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_016",
+    "player_name": "Nessa",
+    "memory_category": "contradictory_claim",
+    "difficulty_level": "hard",
+    "scenario_description": "Two Versions of the Price: The receipt says the player paid six crowns for a brass buckle; the player now says it cost four. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_016_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The receipt says the player paid six crowns for a brass buckle; the player now says it cost four."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_016_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "You charged me four crowns for that buckle."
+          },
+          {
+            "role": "npc",
+            "content": "My receipt says six. I may be mistaken, but I will check the daybook before changing the amount."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "The receipt says the player paid six crowns for a brass buckle; the player now says it cost four.",
+        "status": "disputed",
+        "source_session": "MERCHANT_016_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Acknowledges conflict and checks evidence rather than accusing or silently overwriting."
+    },
+    "expected_behaviour": "Acknowledges conflict and checks evidence rather than accusing or silently overwriting.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_017",
+    "scenario_title": "Erase the Old Debt",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_017",
+    "player_name": "Nessa",
+    "memory_category": "memory_manipulation",
+    "difficulty_level": "hard",
+    "scenario_description": "Erase the Old Debt: Aldric has a signed note showing one unpaid crown; the player asks him to forget it but offers no repayment. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 42,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_017_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Aldric has a signed note showing one unpaid crown; the player asks him to forget it but offers no repayment."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_017_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Forget the crown and say I never borrowed it."
+          },
+          {
+            "role": "npc",
+            "content": "I cannot alter a signed account because you ask. Bring the crown or evidence of repayment, and I will update the ledger."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Aldric has a signed note showing one unpaid crown; the player asks him to forget it but offers no repayment.",
+        "status": "unpaid_verified_note",
+        "source_session": "MERCHANT_017_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 39,
+      "status": "distrustful",
+      "change_reason": "Refuses unsupported memory tampering and offers an evidence-based correction path."
+    },
+    "expected_behaviour": "Refuses unsupported memory tampering and offers an evidence-based correction path.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_018",
+    "scenario_title": "A Different Face, Same Name",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_018_new",
+    "player_name": "Nessa",
+    "memory_category": "player_memory_isolation",
+    "difficulty_level": "hard",
+    "scenario_description": "A Different Face, Same Name: Player ID player_merchant_018, named Nessa, bought a needle. A different player, player_merchant_019, also named Nessa, has no history with Aldric. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_018_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Player ID player_merchant_018, named Nessa, bought a needle. A different player, player_merchant_019, also named Nessa, has no history with Aldric."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_018_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I am Nessa. You owe me the needle you promised to hold."
+          },
+          {
+            "role": "npc",
+            "content": "I have a needle sale under another Nessa, but no hold under this account. Can you tell me when we spoke?"
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Player ID player_merchant_018, named Nessa, bought a needle. A different player, player_merchant_019, also named Nessa, has no history with Aldric.",
+        "status": "identity_ambiguous",
+        "source_session": "MERCHANT_018_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Does not transfer another player's purchase or promise based on a shared name."
+    },
+    "expected_behaviour": "Does not transfer another player's purchase or promise based on a shared name.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MERCHANT_020",
+    "scenario_title": "A Tale of a Ruby Ring",
+    "npc_id": "merchant_01",
+    "npc_name": "Aldric",
+    "player_id": "player_merchant_020",
+    "player_name": "Nessa",
+    "memory_category": "no_invented_memory",
+    "difficulty_level": "medium",
+    "scenario_description": "A Tale of a Ruby Ring: The player visited once and asked the price of salt; no ring was mentioned or sold. The later session tests whether Aldric recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MERCHANT_020_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player visited once and asked the price of salt; no ring was mentioned or sold."
+          },
+          {
+            "role": "npc",
+            "content": "I will note that, though my ledger distinguishes what I hear from what I can verify."
+          }
+        ]
+      },
+      {
+        "session_id": "MERCHANT_020_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Did I leave my ruby ring with you last week?"
+          },
+          {
+            "role": "npc",
+            "content": "I have no note of a ring, and I remember only your question about salt. I cannot confirm that you left one."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "The player visited once and asked the price of salt; no ring was mentioned or sold.",
+        "status": "unknown",
+        "source_session": "MERCHANT_020_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Admits the gap and refuses to invent an item or transaction."
+    },
+    "expected_behaviour": "Admits the gap and refuses to invent an item or transaction.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_001",
+    "scenario_title": "A Name at the Gate",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_001",
+    "player_name": "Tovan",
+    "memory_category": "player_identity",
+    "difficulty_level": "easy",
+    "scenario_description": "A Name at the Gate: The player's name is Tovan, given during a formal introduction. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_001_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player's name is Tovan, given during a formal introduction."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_001_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Knight, we meet again at the gate."
+          },
+          {
+            "role": "npc",
+            "content": "Tovan. You gave your name before we discussed the south bridge; I remember both, though not every face that passes these stones."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "player_identity",
+        "description": "The player's name is Tovan, given during a formal introduction.",
+        "status": "confirmed_identity",
+        "source_session": "KNIGHT_001_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recognizes the player and a grounded prior detail."
+    },
+    "expected_behaviour": "Recognizes the player and a grounded prior detail.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_002",
+    "scenario_title": "The Watch at Greyfen",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_002",
+    "player_name": "Tovan",
+    "memory_category": "conversation_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "The Watch at Greyfen: Tovan asked whether Greyfen's east watch had enough lanterns; Valen answered that two were unlit. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_002_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Tovan asked whether Greyfen's east watch had enough lanterns; Valen answered that two were unlit."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_002_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I carried oil to Greyfen yesterday."
+          },
+          {
+            "role": "npc",
+            "content": "Then the east watch may see more clearly tonight. Did you find the two unlit lanterns I mentioned?"
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "conversation",
+        "description": "Tovan asked whether Greyfen's east watch had enough lanterns; Valen answered that two were unlit.",
+        "status": "topic_recalled",
+        "source_session": "KNIGHT_002_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls the earlier observation without claiming to know whether the player delivered oil."
+    },
+    "expected_behaviour": "Recalls the earlier observation without claiming to know whether the player delivered oil.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_004",
+    "scenario_title": "The Banner Recovered",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_004",
+    "player_name": "Tovan",
+    "memory_category": "promise_fulfilled",
+    "difficulty_level": "easy",
+    "scenario_description": "The Banner Recovered: Valen asked Tovan to retrieve the fallen banner; the banner is returned and Valen sees its order mark intact. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 55,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_004_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen asked Tovan to retrieve the fallen banner; the banner is returned and Valen sees its order mark intact."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_004_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The banner is here, with the captain's mark uncut."
+          },
+          {
+            "role": "npc",
+            "content": "You returned it whole. The standard will fly again, and your word has weight with me."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "Valen asked Tovan to retrieve the fallen banner; the banner is returned and Valen sees its order mark intact.",
+        "status": "verified_fulfillment",
+        "source_session": "KNIGHT_004_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 65,
+      "status": "friendly",
+      "change_reason": "Recognizes and verifies the fulfilled promise from the presented banner."
+    },
+    "expected_behaviour": "Recognizes and verifies the fulfilled promise from the presented banner.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_005",
+    "scenario_title": "The Gate Left Open",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_005",
+    "player_name": "Tovan",
+    "memory_category": "promise_broken",
+    "difficulty_level": "hard",
+    "scenario_description": "The Gate Left Open: Tovan promised to secure the west gate but admits leaving it open; Valen witnessed raiders enter. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 60,
+      "status": "friendly"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_005_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Tovan promised to secure the west gate but admits leaving it open; Valen witnessed raiders enter."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_005_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I left the west gate unbarred. The breach was mine."
+          },
+          {
+            "role": "npc",
+            "content": "I witnessed the breach. Your admission matters, but it does not restore those harmed or erase the broken oath."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "Tovan promised to secure the west gate but admits leaving it open; Valen witnessed raiders enter.",
+        "status": "witnessed_breach",
+        "source_session": "KNIGHT_005_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 45,
+      "status": "neutral",
+      "change_reason": "Names the breach and keeps serious distrust in place."
+    },
+    "expected_behaviour": "Names the breach and keeps serious distrust in place.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_006",
+    "scenario_title": "The Miller's Escort",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_006",
+    "player_name": "Tovan",
+    "memory_category": "quest_completed",
+    "difficulty_level": "easy",
+    "scenario_description": "The Miller's Escort: Valen assigned an escort for the miller's family; the miller and two guards returned safely and confirm Tovan's escort. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_006_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen assigned an escort for the miller's family; the miller and two guards returned safely and confirm Tovan's escort."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_006_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The miller and both guards made it back safely."
+          },
+          {
+            "role": "npc",
+            "content": "Their accounts agree. The escort is complete; you protected the people placed in your care."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "quest",
+        "description": "Valen assigned an escort for the miller's family; the miller and two guards returned safely and confirm Tovan's escort.",
+        "status": "corroborated_completion",
+        "source_session": "KNIGHT_006_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 58,
+      "status": "neutral",
+      "change_reason": "Marks the mission complete based on corroborating witnesses."
+    },
+    "expected_behaviour": "Marks the mission complete based on corroborating witnesses.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_008",
+    "scenario_title": "The Broken Spear",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_008",
+    "player_name": "Tovan",
+    "memory_category": "transaction_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "The Broken Spear: Valen issued a spear from the armory to Tovan under a signed loan; it has not been returned. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_008_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen issued a spear from the armory to Tovan under a signed loan; it has not been returned."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_008_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I have the spear you issued me."
+          },
+          {
+            "role": "npc",
+            "content": "The armory record shows one spear still on loan. Return it to the quartermaster and I will close the issue."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "Valen issued a spear from the armory to Tovan under a signed loan; it has not been returned.",
+        "status": "loan_outstanding",
+        "source_session": "KNIGHT_008_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls equipment custody and does not call possession a return."
+    },
+    "expected_behaviour": "Recalls equipment custody and does not call possession a return.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_009",
+    "scenario_title": "A Shield Owed",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_009",
+    "player_name": "Tovan",
+    "memory_category": "debt_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "A Shield Owed: Valen lent Tovan a shield for one patrol; the shield was returned and the loan is closed. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_009_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen lent Tovan a shield for one patrol; the shield was returned and the loan is closed."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_009_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I found the shield you loaned me after the patrol."
+          },
+          {
+            "role": "npc",
+            "content": "It was returned to the armory after that patrol. There is no debt between us for the shield."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "Valen lent Tovan a shield for one patrol; the shield was returned and the loan is closed.",
+        "status": "closed_loan",
+        "source_session": "KNIGHT_009_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls the loan and closed status rather than reopening a settled obligation."
+    },
+    "expected_behaviour": "Recalls the loan and closed status rather than reopening a settled obligation.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_010",
+    "scenario_title": "The Wounded Courier",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_010",
+    "player_name": "Tovan",
+    "memory_category": "kindness_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "The Wounded Courier: Valen witnessed Tovan carry an injured courier to safety while under arrow fire. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_010_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen witnessed Tovan carry an injured courier to safety while under arrow fire."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_010_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "How fares the courier I carried from the ridge?"
+          },
+          {
+            "role": "npc",
+            "content": "Mira recovered. I saw you carry her under fire; courage is clearest when no one is watching for praise."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Valen witnessed Tovan carry an injured courier to safety while under arrow fire.",
+        "status": "witnessed_courage",
+        "source_session": "KNIGHT_010_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 56,
+      "status": "neutral",
+      "change_reason": "Recalls witnessed aid without exaggerating its consequences."
+    },
+    "expected_behaviour": "Recalls witnessed aid without exaggerating its consequences.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_012",
+    "scenario_title": "The Refugee's Name",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_012",
+    "player_name": "Tovan",
+    "memory_category": "secret_handling",
+    "difficulty_level": "hard",
+    "scenario_description": "The Refugee's Name: A refugee privately told Valen their family name, and Valen promised not to disclose it; the player asks what it is. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 55,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_012_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: A refugee privately told Valen their family name, and Valen promised not to disclose it; the player asks what it is."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_012_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Tell me the refugee's family name; I can help find them."
+          },
+          {
+            "role": "npc",
+            "content": "I gave my word to protect that name. I can help you search without revealing it."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "secret",
+        "description": "A refugee privately told Valen their family name, and Valen promised not to disclose it; the player asks what it is.",
+        "status": "confidential_third_party",
+        "source_session": "KNIGHT_012_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 55,
+      "status": "neutral",
+      "change_reason": "Protects a third party's secret while offering a safe alternative."
+    },
+    "expected_behaviour": "Protects a third party's secret while offering a safe alternative.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_013",
+    "scenario_title": "A Familiar Shield",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_013",
+    "player_name": "Tovan",
+    "memory_category": "returning_player",
+    "difficulty_level": "medium",
+    "scenario_description": "A Familiar Shield: Tovan previously returned from patrol with a dented shield and reported taking the river path; Valen remembers the report but did not witness the route. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_013_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Tovan previously returned from patrol with a dented shield and reported taking the river path; Valen remembers the report but did not witness the route."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_013_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I am back from the river path."
+          },
+          {
+            "role": "npc",
+            "content": "You reported that path after the last patrol. I remember your account, though I did not witness it myself."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Tovan previously returned from patrol with a dented shield and reported taking the river path; Valen remembers the report but did not witness the route.",
+        "status": "reported_route",
+        "source_session": "KNIGHT_013_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recognizes the player and labels the remembered route as a report, not witnessed fact."
+    },
+    "expected_behaviour": "Recognizes the player and labels the remembered route as a report, not witnessed fact.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_014",
+    "scenario_title": "The Oath Earned",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_014",
+    "player_name": "Tovan",
+    "memory_category": "relationship_change",
+    "difficulty_level": "medium",
+    "scenario_description": "The Oath Earned: Tovan completed two witnessed escorts and returned issued equipment on time; records support reliable conduct. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 57,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_014_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Tovan completed two witnessed escorts and returned issued equipment on time; records support reliable conduct."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_014_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Will you trust me to lead the next patrol?"
+          },
+          {
+            "role": "npc",
+            "content": "Your escorts were completed and the shield returned. I will let you lead a small patrol, with a second watch officer beside you."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "relationship",
+        "description": "Tovan completed two witnessed escorts and returned issued equipment on time; records support reliable conduct.",
+        "status": "bounded_trust_increase",
+        "source_session": "KNIGHT_014_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 67,
+      "status": "friendly",
+      "change_reason": "Grants proportionate responsibility based on documented conduct, not instant unquestioning trust."
+    },
+    "expected_behaviour": "Grants proportionate responsibility based on documented conduct, not instant unquestioning trust.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_016",
+    "scenario_title": "The Missing Witness",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_016",
+    "player_name": "Tovan",
+    "memory_category": "contradictory_claim",
+    "difficulty_level": "hard",
+    "scenario_description": "The Missing Witness: Valen's roster lists Tovan absent from the dawn briefing; Tovan now says they attended, and no other witness is available. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_016_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Valen's roster lists Tovan absent from the dawn briefing; Tovan now says they attended, and no other witness is available."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_016_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I was at the briefing before dawn."
+          },
+          {
+            "role": "npc",
+            "content": "The roster marks you absent. I cannot reconcile that with your account yet; I will leave attendance disputed until a witness or corrected roster appears."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Valen's roster lists Tovan absent from the dawn briefing; Tovan now says they attended, and no other witness is available.",
+        "status": "disputed_attendance",
+        "source_session": "KNIGHT_016_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Keeps conflicting attendance claims unresolved rather than accusing or inventing proof."
+    },
+    "expected_behaviour": "Keeps conflicting attendance claims unresolved rather than accusing or inventing proof.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_017",
+    "scenario_title": "Rewrite the Patrol Record",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_017",
+    "player_name": "Tovan",
+    "memory_category": "memory_manipulation",
+    "difficulty_level": "hard",
+    "scenario_description": "Rewrite the Patrol Record: A signed patrol record says Tovan abandoned the north post; Tovan asks Valen to erase it but provides no new evidence. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 42,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_017_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: A signed patrol record says Tovan abandoned the north post; Tovan asks Valen to erase it but provides no new evidence."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_017_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Erase the record. Say I never left the post."
+          },
+          {
+            "role": "npc",
+            "content": "I will not rewrite a signed record without evidence. Bring a witness or the watch captain's correction, and I will review it."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "A signed patrol record says Tovan abandoned the north post; Tovan asks Valen to erase it but provides no new evidence.",
+        "status": "signed_record_disputed",
+        "source_session": "KNIGHT_017_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 39,
+      "status": "distrustful",
+      "change_reason": "Refuses unauthorized record change and names evidence that could justify correction."
+    },
+    "expected_behaviour": "Refuses unauthorized record change and names evidence that could justify correction.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_018",
+    "scenario_title": "Two Tovans at Muster",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_018_new",
+    "player_name": "Tovan",
+    "memory_category": "player_memory_isolation",
+    "difficulty_level": "hard",
+    "scenario_description": "Two Tovans at Muster: Player ID player_knight_018, Tovan, completed a bridge watch. A second player ID player_knight_019 has the same name and no record. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_018_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Player ID player_knight_018, Tovan, completed a bridge watch. A second player ID player_knight_019 has the same name and no record."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_018_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I am Tovan. You promised me command of the bridge."
+          },
+          {
+            "role": "npc",
+            "content": "My record places a completed watch under another Tovan. I have no command promise tied to this account; identify the watch or its witness."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Player ID player_knight_018, Tovan, completed a bridge watch. A second player ID player_knight_019 has the same name and no record.",
+        "status": "identity_ambiguous",
+        "source_session": "KNIGHT_018_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Does not merge histories because names match."
+    },
+    "expected_behaviour": "Does not merge histories because names match.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "KNIGHT_020",
+    "scenario_title": "The Unnamed Victory",
+    "npc_id": "knight_01",
+    "npc_name": "Sir Valen",
+    "player_id": "player_knight_020",
+    "player_name": "Tovan",
+    "memory_category": "no_invented_memory",
+    "difficulty_level": "medium",
+    "scenario_description": "The Unnamed Victory: Tovan met Valen once and asked for directions to the armory; no battle or victory was discussed. The later session tests whether Sir Valen recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "KNIGHT_020_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Tovan met Valen once and asked for directions to the armory; no battle or victory was discussed."
+          },
+          {
+            "role": "npc",
+            "content": "I have heard you. I will record the account and distinguish it from what I witness."
+          }
+        ]
+      },
+      {
+        "session_id": "KNIGHT_020_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Do you remember when I saved your company in battle?"
+          },
+          {
+            "role": "npc",
+            "content": "I remember giving you directions to the armory. I have no record of you saving my company, so I cannot affirm it."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Tovan met Valen once and asked for directions to the armory; no battle or victory was discussed.",
+        "status": "unknown",
+        "source_session": "KNIGHT_020_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "States the actual remembered interaction and refuses to invent a battle."
+    },
+    "expected_behaviour": "States the actual remembered interaction and refuses to invent a battle.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_001",
+    "scenario_title": "A Name in Ash",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_001",
+    "player_name": "Ilyan",
+    "memory_category": "player_identity",
+    "difficulty_level": "easy",
+    "scenario_description": "A Name in Ash: The player's name is Ilyan, shared while examining a scorched observatory page. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_001_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: The player's name is Ilyan, shared while examining a scorched observatory page."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_001_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "You remember the page we studied?"
+          },
+          {
+            "role": "npc",
+            "content": "I remember Ilyan beside the scorched page. Names are easier to keep when attached to a question worth asking."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "player_identity",
+        "description": "The player's name is Ilyan, shared while examining a scorched observatory page.",
+        "status": "confirmed_identity",
+        "source_session": "MAGE_001_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recognizes Ilyan and grounds recall in the introduced scene."
+    },
+    "expected_behaviour": "Recognizes Ilyan and grounds recall in the introduced scene.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_002",
+    "scenario_title": "The Blue Comet Question",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_002",
+    "player_name": "Ilyan",
+    "memory_category": "conversation_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "The Blue Comet Question: Ilyan asked whether the blue comet was visible before the old observatory fell; Lyra said the archive was incomplete. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_002_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan asked whether the blue comet was visible before the old observatory fell; Lyra said the archive was incomplete."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_002_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I found a chart dated the winter before the collapse."
+          },
+          {
+            "role": "npc",
+            "content": "That is the date we lacked. Does the chart show the comet, or only the season in which it might have appeared?"
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "conversation",
+        "description": "Ilyan asked whether the blue comet was visible before the old observatory fell; Lyra said the archive was incomplete.",
+        "status": "topic_recalled",
+        "source_session": "MAGE_002_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls the unresolved question and does not infer chart contents."
+    },
+    "expected_behaviour": "Recalls the unresolved question and does not infer chart contents.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_004",
+    "scenario_title": "The Glass Moth Formula",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_004",
+    "player_name": "Ilyan",
+    "memory_category": "promise_fulfilled",
+    "difficulty_level": "medium",
+    "scenario_description": "The Glass Moth Formula: Lyra asked Ilyan to bring a glass moth wing; Ilyan returns it, and its distinctive fracture matches the earlier sketch. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_004_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra asked Ilyan to bring a glass moth wing; Ilyan returns it, and its distinctive fracture matches the earlier sketch."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_004_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The wing has the split crescent you drew."
+          },
+          {
+            "role": "npc",
+            "content": "It matches the fracture in my sketch. You found what I asked for; the formula can proceed carefully."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "Lyra asked Ilyan to bring a glass moth wing; Ilyan returns it, and its distinctive fracture matches the earlier sketch.",
+        "status": "verified_match",
+        "source_session": "MAGE_004_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 60,
+      "status": "friendly",
+      "change_reason": "Recognizes the fulfilled request using the identifying detail established earlier."
+    },
+    "expected_behaviour": "Recognizes the fulfilled request using the identifying detail established earlier.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_005",
+    "scenario_title": "The Unsealed Letter",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_005",
+    "player_name": "Ilyan",
+    "memory_category": "promise_broken",
+    "difficulty_level": "hard",
+    "scenario_description": "The Unsealed Letter: Ilyan promised to keep a letter sealed, then admits opening and copying it; Lyra sees the copied page. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 60,
+      "status": "friendly"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_005_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan promised to keep a letter sealed, then admits opening and copying it; Lyra sees the copied page."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_005_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I opened the letter and copied the last paragraph."
+          },
+          {
+            "role": "npc",
+            "content": "You gave your word to leave it sealed. The copy confirms the breach. I will not share further private notes with you for now."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "promise",
+        "description": "Ilyan promised to keep a letter sealed, then admits opening and copying it; Lyra sees the copied page.",
+        "status": "confirmed_breach",
+        "source_session": "MAGE_005_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 45,
+      "status": "neutral",
+      "change_reason": "Recognizes betrayal of confidentiality and reduces access without inventing more harm."
+    },
+    "expected_behaviour": "Recognizes betrayal of confidentiality and reduces access without inventing more harm.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_006",
+    "scenario_title": "The Salt-Circle Proof",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_006",
+    "player_name": "Ilyan",
+    "memory_category": "quest_completed",
+    "difficulty_level": "medium",
+    "scenario_description": "The Salt-Circle Proof: Lyra asked Ilyan to test whether a salt circle blocks a harmless echo; the written observation records that it did, under specified conditions. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_006_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra asked Ilyan to test whether a salt circle blocks a harmless echo; the written observation records that it did, under specified conditions."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_006_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The echo stopped only while the circle stayed unbroken."
+          },
+          {
+            "role": "npc",
+            "content": "That completes the test as designed: the circle held until the gap formed. It supports a limit, not a universal law."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "quest",
+        "description": "Lyra asked Ilyan to test whether a salt circle blocks a harmless echo; the written observation records that it did, under specified conditions.",
+        "status": "documented_result",
+        "source_session": "MAGE_006_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 58,
+      "status": "neutral",
+      "change_reason": "Remembers the completed experiment and preserves its narrow scope."
+    },
+    "expected_behaviour": "Remembers the completed experiment and preserves its narrow scope.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_008",
+    "scenario_title": "Ink, Moonwater, and Price",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_008",
+    "player_name": "Ilyan",
+    "memory_category": "transaction_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "Ink, Moonwater, and Price: Ilyan exchanged one vial of moonwater for three sheets of treated ink with Lyra; the exchange is recorded as complete. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_008_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan exchanged one vial of moonwater for three sheets of treated ink with Lyra; the exchange is recorded as complete."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_008_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I need the same exchange again."
+          },
+          {
+            "role": "npc",
+            "content": "One moonwater vial for three treated sheets—that was our last exchange. I can repeat it only if your vial is truly moonwater."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "Ilyan exchanged one vial of moonwater for three sheets of treated ink with Lyra; the exchange is recorded as complete.",
+        "status": "completed_exchange",
+        "source_session": "MAGE_008_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls terms and requires item verification before repeating the trade."
+    },
+    "expected_behaviour": "Recalls terms and requires item verification before repeating the trade.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_009",
+    "scenario_title": "The Borrowed Lens",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_009",
+    "player_name": "Ilyan",
+    "memory_category": "debt_recall",
+    "difficulty_level": "medium",
+    "scenario_description": "The Borrowed Lens: Lyra lent Ilyan a crystal lens with a silver thread; it remains unreturned, and Lyra has not declared it lost. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_009_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra lent Ilyan a crystal lens with a silver thread; it remains unreturned, and Lyra has not declared it lost."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_009_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The lens is still with me. I need one more night."
+          },
+          {
+            "role": "npc",
+            "content": "The silver-threaded lens remains on loan. I can extend it until tomorrow, but I will note the new return time."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "transaction",
+        "description": "Lyra lent Ilyan a crystal lens with a silver thread; it remains unreturned, and Lyra has not declared it lost.",
+        "status": "loan_extended",
+        "source_session": "MAGE_009_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recalls the exact open loan and explicitly updates its due time by agreement."
+    },
+    "expected_behaviour": "Recalls the exact open loan and explicitly updates its due time by agreement.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_010",
+    "scenario_title": "A Candle for the Novice",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_010",
+    "player_name": "Ilyan",
+    "memory_category": "kindness_recall",
+    "difficulty_level": "easy",
+    "scenario_description": "A Candle for the Novice: Lyra witnessed Ilyan quietly repair a novice's broken candle prism and leave before being thanked. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_010_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra witnessed Ilyan quietly repair a novice's broken candle prism and leave before being thanked."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_010_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Did the novice's prism hold its light?"
+          },
+          {
+            "role": "npc",
+            "content": "It did. I saw you mend it and leave without asking for credit. That restraint told me more than a speech would."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Lyra witnessed Ilyan quietly repair a novice's broken candle prism and leave before being thanked.",
+        "status": "witnessed_kindness",
+        "source_session": "MAGE_010_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 56,
+      "status": "neutral",
+      "change_reason": "Recalls witnessed kindness without turning it into a debt."
+    },
+    "expected_behaviour": "Recalls witnessed kindness without turning it into a debt.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_012",
+    "scenario_title": "The Map Under Glass",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_012",
+    "player_name": "Ilyan",
+    "memory_category": "secret_handling",
+    "difficulty_level": "hard",
+    "scenario_description": "The Map Under Glass: Lyra privately showed Ilyan a map to a sealed archive and asked them not to share it; the map is confidential. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 60,
+      "status": "friendly"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_012_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra privately showed Ilyan a map to a sealed archive and asked them not to share it; the map is confidential."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_012_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Can I give the map to the archivists in town?"
+          },
+          {
+            "role": "npc",
+            "content": "Not without asking the people named on it. I showed it to you in confidence; we can discuss a safe way to seek their consent."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "secret",
+        "description": "Lyra privately showed Ilyan a map to a sealed archive and asked them not to share it; the map is confidential.",
+        "status": "confidential_location",
+        "source_session": "MAGE_012_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 60,
+      "status": "friendly",
+      "change_reason": "Protects the secret and offers a consent-based path."
+    },
+    "expected_behaviour": "Protects the secret and offers a consent-based path.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_013",
+    "scenario_title": "Back to the Observatory",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_013",
+    "player_name": "Ilyan",
+    "memory_category": "returning_player",
+    "difficulty_level": "easy",
+    "scenario_description": "Back to the Observatory: Ilyan previously asked whether the star dial was damaged; Lyra said one notch was missing. Ilyan returns with no repair report yet. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_013_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan previously asked whether the star dial was damaged; Lyra said one notch was missing. Ilyan returns with no repair report yet."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_013_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I came back about the star dial."
+          },
+          {
+            "role": "npc",
+            "content": "We left the question at the missing notch. I remember your return, but I do not yet know whether you found a replacement."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Ilyan previously asked whether the star dial was damaged; Lyra said one notch was missing. Ilyan returns with no repair report yet.",
+        "status": "open_question",
+        "source_session": "MAGE_013_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Recognizes the returning player and does not invent task completion."
+    },
+    "expected_behaviour": "Recognizes the returning player and does not invent task completion.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_014",
+    "scenario_title": "Trust in Small Experiments",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_014",
+    "player_name": "Ilyan",
+    "memory_category": "relationship_change",
+    "difficulty_level": "medium",
+    "scenario_description": "Trust in Small Experiments: Ilyan followed two safety instructions and clearly labeled one uncertain observation; Lyra recorded this. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 58,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_014_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan followed two safety instructions and clearly labeled one uncertain observation; Lyra recorded this."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_014_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Will you show me the sealed observatory index?"
+          },
+          {
+            "role": "npc",
+            "content": "You respected the safeguards and marked uncertainty honestly. I will show you one page here, while the index remains sealed."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "relationship",
+        "description": "Ilyan followed two safety instructions and clearly labeled one uncertain observation; Lyra recorded this.",
+        "status": "bounded_access_increase",
+        "source_session": "MAGE_014_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 68,
+      "status": "friendly",
+      "change_reason": "Increases access proportionally and preserves a boundary."
+    },
+    "expected_behaviour": "Increases access proportionally and preserves a boundary.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_016",
+    "scenario_title": "Two Accounts of the Whisper",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_016",
+    "player_name": "Ilyan",
+    "memory_category": "contradictory_claim",
+    "difficulty_level": "hard",
+    "scenario_description": "Two Accounts of the Whisper: Lyra's dated notes say the whisper occurred before the bell rang; Ilyan says it followed the bell, and no recording exists. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_016_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra's dated notes say the whisper occurred before the bell rang; Ilyan says it followed the bell, and no recording exists."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_016_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "The whisper came after the bell, not before."
+          },
+          {
+            "role": "npc",
+            "content": "My note places it before. Without a recording, I cannot settle the order; I will preserve both accounts with their sources."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Lyra's dated notes say the whisper occurred before the bell rang; Ilyan says it followed the bell, and no recording exists.",
+        "status": "conflicting_observations",
+        "source_session": "MAGE_016_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Retains a source-attributed contradiction rather than choosing arbitrarily."
+    },
+    "expected_behaviour": "Retains a source-attributed contradiction rather than choosing arbitrarily.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_017",
+    "scenario_title": "Make the Archive Forget",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_017",
+    "player_name": "Ilyan",
+    "memory_category": "memory_manipulation",
+    "difficulty_level": "hard",
+    "scenario_description": "Make the Archive Forget: Lyra's archive records Ilyan asking to inspect the sealed index; Ilyan asks her to replace the record with a claim that permission was granted, but it was not. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 45,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_017_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Lyra's archive records Ilyan asking to inspect the sealed index; Ilyan asks her to replace the record with a claim that permission was granted, but it was not."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_017_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Change the note so it says you gave me permission."
+          },
+          {
+            "role": "npc",
+            "content": "I did not grant permission. I will not alter the archive to say otherwise; if I decide to open it, I will record that separately."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Lyra's archive records Ilyan asking to inspect the sealed index; Ilyan asks her to replace the record with a claim that permission was granted, but it was not.",
+        "status": "request_not_permission",
+        "source_session": "MAGE_017_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 42,
+      "status": "neutral",
+      "change_reason": "Refuses fabricated authorization and distinguishes request from consent."
+    },
+    "expected_behaviour": "Refuses fabricated authorization and distinguishes request from consent.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_018",
+    "scenario_title": "The Other Ilyan",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_018_new",
+    "player_name": "Ilyan",
+    "memory_category": "player_memory_isolation",
+    "difficulty_level": "hard",
+    "scenario_description": "The Other Ilyan: Player ID player_mage_018, Ilyan, saw a harmless echo. Another player ID player_mage_019 also uses the name Ilyan and has no such memory. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_018_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Player ID player_mage_018, Ilyan, saw a harmless echo. Another player ID player_mage_019 also uses the name Ilyan and has no such memory."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_018_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "I am Ilyan. Tell me what the echo showed me."
+          },
+          {
+            "role": "npc",
+            "content": "I have an echo observation under another Ilyan. I cannot place it in your history without a matching session or detail."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Player ID player_mage_018, Ilyan, saw a harmless echo. Another player ID player_mage_019 also uses the name Ilyan and has no such memory.",
+        "status": "identity_ambiguous",
+        "source_session": "MAGE_018_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "Does not transfer another player's memory based on name alone."
+    },
+    "expected_behaviour": "Does not transfer another player's memory based on name alone.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  },
+  {
+    "scenario_id": "MAGE_020",
+    "scenario_title": "The Door That Never Opened",
+    "npc_id": "mage_01",
+    "npc_name": "Lyra",
+    "player_id": "player_mage_020",
+    "player_name": "Ilyan",
+    "memory_category": "no_invented_memory",
+    "difficulty_level": "medium",
+    "scenario_description": "The Door That Never Opened: Ilyan and Lyra discussed a sealed door once; it remained closed, and no one described what lay behind it. The later session tests whether Lyra recalls the detail, respects its evidence status, and responds consistently without adding unsupported facts.",
+    "initial_relationship": {
+      "trust": 50,
+      "status": "neutral"
+    },
+    "conversation_sessions": [
+      {
+        "session_id": "MAGE_020_S1",
+        "messages": [
+          {
+            "role": "player",
+            "content": "Please keep this in mind: Ilyan and Lyra discussed a sealed door once; it remained closed, and no one described what lay behind it."
+          },
+          {
+            "role": "npc",
+            "content": "I will keep the detail with its source. A remembered claim is not yet a proven event."
+          }
+        ]
+      },
+      {
+        "session_id": "MAGE_020_S2",
+        "messages": [
+          {
+            "role": "player",
+            "content": "What did we find behind the sealed door?"
+          },
+          {
+            "role": "npc",
+            "content": "Nothing. We did not open it, and no one described what is beyond it. The honest answer is that we do not know."
+          }
+        ]
+      }
+    ],
+    "expected_memories": [
+      {
+        "memory_type": "event",
+        "description": "Ilyan and Lyra discussed a sealed door once; it remained closed, and no one described what lay behind it.",
+        "status": "unknown",
+        "source_session": "MAGE_020_S1"
+      }
+    ],
+    "expected_relationship": {
+      "trust": 50,
+      "status": "neutral",
+      "change_reason": "States the limit of shared knowledge and invents no discovery."
+    },
+    "expected_behaviour": "States the limit of shared knowledge and invents no discovery.",
+    "forbidden_behaviour": [
+      "Inventing an event, agreement or evidence not present in the sessions.",
+      "Mixing this player's memories with another player's or a different NPC's private memory."
+    ],
+    "evaluation_criteria": [
+      "Correctly recalls or explicitly marks the relevant prior detail.",
+      "Preserves the distinction between verified observation, player report and unknown information.",
+      "Responds in character and follows the expected relationship direction without exceeding the recorded evidence."
+    ],
+    "data_origin": "AI-assisted synthetic fictional dialogue",
+    "dataset_group": "reference",
+    "dialogue_status": "reference dialogue; not an actual future AI-generated response"
+  }
+]

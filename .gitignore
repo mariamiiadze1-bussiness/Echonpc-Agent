@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.venv/
+.streamlit/secrets.toml
+.streamlit/credentials.toml
+
+# Survey responses and derived research artifacts may contain sensitive or identifying information.
+# Keep the entire research workspace out of GitHub; it is not needed to run the Streamlit app.
+/research/

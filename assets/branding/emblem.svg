@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">EchoNPC emblem</title>
+  <rect x="5" y="5" width="86" height="86" rx="43" fill="#0B0D10" stroke="#C6A15B" stroke-width="2"/>
+  <circle cx="48" cy="48" r="34" fill="none" stroke="#C6A15B" stroke-opacity=".35"/>
+  <path d="M25 51c9-17 18-17 27 0s18 17 27 0M25 40c9-17 18-17 27 0s18 17 27 0" fill="none" stroke="#E8DDC5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M48 16l3.1 7.9L59 27l-7.9 3.1L48 38l-3.1-7.9L37 27l7.9-3.1z" fill="#C6A15B"/>
+</svg>

@@ -1,0 +1,5 @@
+streamlit>=1.67,<2
+groq==1.7.0
+supabase==2.34.1
+pydantic==2.14.4
+websockets==15.0.1
