@@ -24,7 +24,7 @@ def render_home(characters: dict | None = None) -> None:
         <div class="opening-note">A memory-aware RPG conversation · play now as a guest or unlock developer exports</div>
       </div><div class="opening-seal">✦</div></main>''', unsafe_allow_html=True)
     st.text_input("Traveler alias", key="opening_guest_alias", max_chars=40, placeholder="Choose a name or leave blank")
-    st.caption("Guest memories stay temporarily in this browser session and are sent to Groq for AI replies. They are not saved to Supabase and may disappear if the session ends.")
+    st.caption("Guest memory is temporary in this session only. All NPC responses are AI-generated. Log in to unlock persistent memory, advanced features, and NPC export tools.")
     enter, developer, about = st.columns([1.25, 1.25, .8], gap="small")
     with enter:
         st.button("Enter as Guest  ↗", key="opening_enter", type="primary", on_click=_enter_guest, width="stretch")

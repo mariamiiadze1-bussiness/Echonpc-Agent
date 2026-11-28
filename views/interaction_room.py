@@ -64,10 +64,6 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
         if portrait.exists():
             st.image(str(portrait), width=170)
         st.markdown(f'<div class="room-role">{html.escape(profile["role"])}</div><div class="room-voice">{html.escape(profile.get("voice", profile.get("speaking_style", "")))}</div>', unsafe_allow_html=True)
-        for npc_id, npc in characters.items():
-            if st.button(f"{'✦ ' if npc_id == selected else ''}{npc['name']}", key=f"room_switch_{npc_id}", type="primary" if npc_id == selected else "secondary", width="stretch"):
-                st.session_state.selected_npc = npc_id
-                st.rerun()
         st.button("← Return to Map", key="room_return_map", on_click=go, args=("World Map",), width="stretch")
         if st.button("Export this NPC", key=f"room_export_{selected}", width="stretch", disabled=bool(st.session_state.get("pending_turn"))):
             _request_export(selected, identity)

@@ -72,7 +72,7 @@ def render_navigation() -> None:
     if player:
         alias = html.escape(str(player.get("alias", "Wanderer")))
         mode = "GUEST · TEMPORARY SESSION MEMORY" if guest else "DEVELOPER · MEMORIES SAVED BY NPC"
-        st.markdown(f'<div class="session-ribbon"><span>✦ &nbsp; TRAVELER &nbsp; {alias}</span><span>{mode}</span></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="session-ribbon"><span>{alias}</span><span>{mode}</span></div>', unsafe_allow_html=True)
 
 
 def _open_export() -> None:
