@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 from enum import Enum
+import json
+import logging
 import re
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+logger = logging.getLogger("echonpc.agent.validation")
 
 
 class MemoryType(str, Enum):
@@ -115,34 +119,72 @@ class AgentOutputError(ValueError):
 
 def parse_agent_output(raw: str, player_message: str) -> NPCTurn:
     try:
-        result = NPCTurn.model_validate_json(raw)
+        value = json.loads(raw)
+    except (TypeError, ValueError) as exc:
+        raise AgentOutputError("The AI returned an invalid structured response.") from exc
+    if not isinstance(value, dict):
+        raise AgentOutputError("The AI returned an invalid structured response.")
+    reply = value.get("reply")
+    if not isinstance(reply, str) or not reply.strip() or len(reply.strip()) > 1200:
+        raise AgentOutputError("The AI returned no usable dialogue reply.")
+
+    # Memory and relationship metadata is best-effort. A bad proposal must never
+    # discard otherwise valid dialogue or turn ordinary conversation into an error.
+    memories: list[MemoryProposal] = []
+    raw_memories = value.get("memories", [])
+    rejected_memories = 0
+    if isinstance(raw_memories, list):
+        for item in raw_memories[:3]:
+            try:
+                proposal = MemoryProposal.model_validate(item)
+            except ValidationError:
+                rejected_memories += 1
+                continue
+            if not _memory_is_grounded(proposal, player_message):
+                rejected_memories += 1
+                continue
+            memories.append(proposal)
+    else:
+        rejected_memories = 1
+    if rejected_memories:
+        logger.info("Skipped %d invalid or ungrounded memory proposal(s); dialogue retained", rejected_memories)
+
+    try:
+        relationship = RelationshipProposal.model_validate(value.get("relationship_event"))
+    except ValidationError:
+        relationship = _no_relationship_event()
+        logger.info("Skipped invalid relationship proposal; dialogue retained")
+    if not _relationship_is_grounded(relationship, player_message):
+        relationship = _no_relationship_event()
+        logger.info("Skipped ungrounded relationship proposal; dialogue retained")
+
+    try:
+        return NPCTurn(reply=reply.strip(), memories=memories, relationship_event=relationship)
     except ValidationError as exc:
         raise AgentOutputError("The AI returned an invalid structured response.") from exc
 
-    if len(result.memories) > 3:
-        raise AgentOutputError("The AI proposed too many memories.")
-    for proposal in result.memories:
-        if len(proposal.summary) > 280 or len(proposal.memory_key) > 80:
-            raise AgentOutputError("A proposed memory exceeded its length limit.")
-        if len(proposal.evidence_quote) > 500:
-            raise AgentOutputError("A memory evidence quote exceeded its limit.")
-        if proposal.evidence_quote.casefold() not in player_message.casefold():
-            raise AgentOutputError("A proposed memory was not grounded in the current player message.")
-        if not 0 <= proposal.importance <= 1 or not 0 <= proposal.confidence <= 1:
-            raise AgentOutputError("A proposed memory score was outside the allowed range.")
-        evidence_words = {word for word in re.findall(r"[\w'-]+", proposal.evidence_quote.casefold()) if len(word) > 2}
-        key_words = {word for word in re.findall(r"[\w'-]+", proposal.memory_key.casefold()) if len(word) > 2}
-        if not key_words or not key_words.issubset(evidence_words):
-            raise AgentOutputError("A proposed memory key was not supported by its evidence quote.")
 
-    relationship = result.relationship_event
+def _memory_is_grounded(proposal: MemoryProposal, player_message: str) -> bool:
+    if len(proposal.summary) > 280 or len(proposal.memory_key) > 80 or len(proposal.evidence_quote) > 500:
+        return False
+    if proposal.evidence_quote.casefold() not in player_message.casefold():
+        return False
+    if not 0 <= proposal.importance <= 1 or not 0 <= proposal.confidence <= 1:
+        return False
+    evidence_words = {word for word in re.findall(r"[\w'-]+", proposal.evidence_quote.casefold()) if len(word) > 2}
+    key_words = {word for word in re.findall(r"[\w'-]+", proposal.memory_key.casefold()) if len(word) > 2}
+    return bool(key_words) and key_words.issubset(evidence_words)
+
+
+def _no_relationship_event() -> RelationshipProposal:
+    return RelationshipProposal(event_type=RelationshipEventType.NONE, evidence_kind=EvidenceKind.NONE, evidence_quote="")
+
+
+def _relationship_is_grounded(relationship: RelationshipProposal, player_message: str) -> bool:
     if relationship.event_type is RelationshipEventType.NONE:
-        if relationship.evidence_kind is not EvidenceKind.NONE or relationship.evidence_quote:
-            raise AgentOutputError("An empty relationship event contained evidence.")
-    else:
-        if not relationship.evidence_quote or len(relationship.evidence_quote) > 500:
-            raise AgentOutputError("A relationship event is missing bounded evidence.")
-        if relationship.evidence_quote.casefold() not in player_message.casefold():
-            raise AgentOutputError("A relationship proposal was not grounded in the current player message.")
-
-    return result
+        return relationship.evidence_kind is EvidenceKind.NONE and not relationship.evidence_quote
+    return bool(
+        relationship.evidence_quote
+        and len(relationship.evidence_quote) <= 500
+        and relationship.evidence_quote.casefold() in player_message.casefold()
+    )

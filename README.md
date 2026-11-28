@@ -46,7 +46,7 @@ Downloads are generated on the server only after authorization:
 
 - JSON character configuration, with schema version and capability/rule settings.
 - Reusable text system prompt containing character information only.
-- ZIP with config, schema, relationship rules, original synthetic examples, portable runtime, setup example, and a pending-license notice.
+- ZIP with config, schema, relationship rules, 30 synthetic dialogue style references, portable runtime, setup example, and a pending-license notice.
 
 Exports contain no conversation data, player memories, keys, tokens, or held-out evaluation scenarios. Licensing terms are pending; this package does not grant commercial use or redistribution rights.
 

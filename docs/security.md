@@ -8,7 +8,7 @@
 - A different player UUID or NPC ID produces a different query scope. NPC switching cannot retrieve another NPC's memories.
 - The Auth email is not stored in application tables and is not sent to Groq.
 - Developer Export Studio checks the internal VerifiedPlayer issuer on the server before building any download. Guest mode cannot generate JSON, prompt, or ZIP exports.
-- Export files include character configuration and original synthetic examples only. They never include guest state, Supabase rows, live player dialogue, secrets, or the held-out evaluation set.
+- Export files include authored character configuration, shared public lore and NPC-specific synthetic style references only. They never include guest state, Supabase rows, live player dialogue, secrets, or the held-out evaluation set.
 
 ## Guest sessions
 

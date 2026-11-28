@@ -6,18 +6,18 @@
 2. Authenticated player identity comes from the verified Auth user, never a URL, widget, or model response. A guest receives a random per-session ID.
 3. The server creates or resumes a conversation for the selected NPC, then stores the player message with a UUID idempotency key.
 4. services.memory.retrieve_memories selects at most ten records for that player/NPC pair using a simple score: word overlap (45%), importance (30%), recency (15%), plus small bonuses for identity and outstanding/disputed items.
-5. Up to eight recent messages, the selected local JSON character profile, the current relationship and retrieved source records form the bounded Groq prompt. The held-out evaluation dataset is never loaded by production code.
-6. Groq returns one strict JSON object containing the NPC reply, up to three proposed memories and one proposed relationship event.
-7. Pydantic validates the schema. Python rejects proposals whose exact evidence quote is absent from the current player message, whose memory key is unsupported by that quote, or whose values exceed bounds. The server stores the source quote as the canonical summary; an AI paraphrase cannot replace it.
+5. Up to eight recent messages, the selected character persona, shared public world canon, up to two relevant synthetic style references, the current relationship and retrieved source records form the bounded Groq prompt. The held-out evaluation dataset is never loaded by production code.
+6. Groq first returns a structured object containing dialogue, up to three optional memory proposals and one optional relationship proposal. Empty metadata is valid. Invalid individual proposals are discarded without discarding a usable reply.
+7. If the combined structured request is rejected or contains no usable reply, the app makes one bounded dialogue-only fallback request. That fallback creates no memories or relationship event. Python still validates source quotes and the server stores the source quote as the canonical summary; an AI paraphrase cannot replace it.
 8. The server labels all player-supplied facts as reported. Fulfillment/broken/quest status is stored as a player claim only and must be corroborated by a game engine before it can affect trust.
 9. The store persists the turn. Authenticated mode calls the service-role-only `save_agent_turn` Postgres function, which writes the assistant reply, memories, and approved event in one transaction. Guest mode updates only the current session-state store. Unique turn IDs prevent replaying a completed turn.
-10. Streamlit reloads the conversation, memory panel, and relationship score from the selected store after commit. A failed call is shown as failed; no canned AI response is used.
+10. Streamlit reloads the conversation, memory panel, and relationship score from the selected store after commit. If both model requests fail, the app shows a clearly marked character-themed retry message, retains the player's text, and applies no memory or trust update.
 
 ## Components
 
-- agent/schemas.py: strict Pydantic output models and evidence validation.
+- agent/schemas.py: bounded output models, independent dialogue/metadata validation and evidence checks.
 - agent/prompts.py: NPC profile prompt and serialized, untrusted context.
-- agent/groq_client.py: official Groq Python SDK, configurable model and safe provider errors.
+- agent/groq_client.py: official Groq Python SDK, configurable model, dialogue fallback and redacted provider diagnostics.
 - agent/memory_extractor.py: source-quote validation, conservative status claims and stable content hashes.
 - agent/orchestrator.py: message validation and turn workflow.
 - services/authentication.py: Supabase email/password Auth, session refresh and verified identity.
@@ -35,6 +35,6 @@ The app has no game engine that can witness quest completion, repayment, betraya
 
 ## Failure behavior
 
-The current turn uses an idempotent UUID. The user message is saved before the Groq call so a timeout can be retried. If the response was generated but the database write failed, the server session keeps the validated result for retry. The final persistence function commits the response, memories and relationship event together. The browser never sees a success indicator until storage is confirmed.
+The current turn uses an idempotent UUID. The user message is saved before the Groq call so a timeout can be retried. If the response was generated but the database write failed, the server session keeps the validated result for retry. Provider diagnostics log bounded error class, HTTP status, code and redacted message only; they never log prompts, player messages, API keys or tokens. The final persistence function commits the response, accepted memories and approved relationship event together. The browser never sees a success indicator until storage is confirmed.
 
 No credentials are bundled in the repository. See docs/groq_setup.md, docs/supabase_setup.md, docs/security.md and docs/agent_testing.md.

@@ -1,6 +1,6 @@
 # Portable NPC runtime
 
-The Export Studio ZIP is an engine-agnostic Python backend component. It includes `character.json`, a reusable character prompt, a JSON memory schema, relationship configuration, original synthetic examples, `npc_agent.py`, `memory_store.py`, a CLI demo, requirements, a private environment checklist, and a licensing-status notice. It does not bundle Streamlit, Supabase, EchoNPC player records, held-out scenarios, keys, or tokens.
+The Export Studio ZIP is an engine-agnostic Python backend component. It includes `character.json` with the selected NPC's conversation profile and shared world canon, a reusable character prompt, a JSON memory schema, relationship configuration, 30 synthetic style references for that NPC, `npc_agent.py`, `memory_store.py`, a CLI demo, requirements, a private environment checklist, and a licensing-status notice. Structured dialogue falls back to a plain text request if its output is unusable; that fallback cannot write memories or change trust. It does not bundle Streamlit, Supabase, EchoNPC player records, held-out scenarios, keys, or tokens.
 
 ## Try the downloaded package
 

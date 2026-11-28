@@ -116,7 +116,11 @@ def test_valid_zip_has_required_files_and_no_secrets_or_player_memory(monkeypatc
         assert b"dialogues_evaluation" not in combined
         assert b"private guest conversation sentinel" not in combined
         examples = json.loads(archive.read(next(name for name in archive.namelist() if name.endswith("dialogue_examples.json"))))
-        assert examples["source"] == "original synthetic examples"
+        assert examples["source"] == "synthetic style references; not a fixed answer library or evaluation data"
+        assert len(examples["examples"]) == 30
+        character = json.loads(archive.read(next(name for name in archive.namelist() if name.endswith("character.json"))))
+        assert character["world_lore"]["history"]
+        assert character["npc"]["conversation_profile"]
         assert "pending" in archive.read(next(name for name in archive.namelist() if name.endswith("LICENSE.txt"))).decode().casefold()
 
 
@@ -154,4 +158,30 @@ def test_portable_relationship_requires_backend_verified_context():
                               game_context={"verified_events": [{"event_type": "promise_kept", "evidence": "Quest server confirmed completion."}]})
     assert verified["relationship"]["trust_score"] == 55
     assert verified["trust_score_change"] == 5
+    store.close()
+
+
+def test_portable_runtime_falls_back_to_dialogue_when_combined_output_is_invalid():
+    class FallbackGroq:
+        def __init__(self):
+            self.calls = []
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+        def create(self, **kwargs):
+            self.calls.append(kwargs)
+            text = "A strange question, but not an unwelcome one. Tell me what you mean."
+            content = "not valid json" if kwargs.get("response_format") else text
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=content))])
+
+    character = json.loads((__import__("pathlib").Path(__file__).parents[1] / "portable_runtime" / "character.json").read_text(encoding="utf-8"))
+    character["dialogue_examples"] = [{"category": "ambiguous", "player": "idk", "reply": "Ask kindly."}]
+    client = FallbackGroq()
+    store = SQLiteMemoryStore(":memory:")
+    engine = NPCMemoryEngine(character, store=store, client=client)
+    result = engine.respond("player-fallback", "merchant_01", "idk lol")
+    assert result["response"] == "A strange question, but not an unwelcome one. Tell me what you mean."
+    assert result["memory_events"] == []
+    assert result["relationship"]["trust_score"] == 50
+    assert len(client.calls) == 2
+    assert "response_format" not in client.calls[1]
     store.close()

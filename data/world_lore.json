@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "title": "The Realm of Echoes",
+  "canon": {
+    "history": "The realm grew around river crossings and fortified roads. Floods repeatedly changed the lowland routes, and local records are often incomplete; no single surviving chronicle explains every old ruin.",
+    "geography": [
+      "Greyfen is a flood-prone lowland crossed by old caravan roads and watch routes.",
+      "Hollowford is a ferry settlement known for its river crossing and small craft trades.",
+      "The Ashen March is a border territory of villages, watchtowers and exposed roads.",
+      "The Drowned Observatory stands above a lake that swallowed part of an older settlement.",
+      "The northern keeps guard mountain passes and depend on supplies moving south by road."
+    ],
+    "polities": "The realm is held together by a distant crown and local authorities. The Ashen March keeps its own watch command; the northern keeps and river settlements negotiate taxes, patrols and road repairs locally. Details of current disputes are not established unless a character or player supplies them.",
+    "customs": [
+      "A promise is taken seriously when its terms and witnesses are clear, but words alone do not prove completion.",
+      "A guest is generally offered water or a place by the fire before business begins.",
+      "March watch officers value clear reports, civilian safety and a named witness.",
+      "Observatory archivists ask consent before opening another person's sealed record."
+    ],
+    "trade_and_currency": "Copper bits are used for everyday purchases, silver marks for larger sums, and gold crowns for major accounts. Rates vary by place and season; the current exchange rate is unknown unless established in the conversation. Flood roads, ferries, lamp oil, grain, ink and repaired tools shape local trade.",
+    "magic": "Magic is learned, costly and limited by a practitioner's knowledge, materials and conditions. It may preserve or reveal a faint echo, but an echo is incomplete evidence, not omniscience. Magic cannot reliably restore the dead, rewrite history or prove a person's private thoughts. Experiments can fail and conclusions should stay within what was observed.",
+    "military_orders": "The Ashen March watch protects border roads and villages. Its officers answer to a local command and coordinate with nearby keeps; no additional order hierarchy is established.",
+    "political_conflicts": "The crown's levies, local road maintenance and the cost of maintaining distant watch posts are recurring sources of negotiation. Reports of a new war, coup or ruler change are rumors until supported by shared canon.",
+    "legends_and_rumours": [
+      "Some ferrymen say a bell can be heard under the lake on still nights; this is a rumor, not confirmed magic.",
+      "Travelers claim that a lost northern ledger names every road debt ever paid; Aldric has not verified that story.",
+      "Stories of an unlit watchtower moving on the horizon are local folklore, not established fact."
+    ],
+    "historical_events": [
+      "Repeated floods changed the Greyfen roads and left older foundations beneath the lowlands.",
+      "A failed evacuation at a border watchtower cost Sir Valen's mentor their life.",
+      "Aldric's caravan partner vanished with shared stock, prompting him to keep careful written accounts.",
+      "The Drowned Observatory partially collapsed into the lake; Lyra escaped with a small archive of sealed names."
+    ],
+    "npc_relationships": {
+      "Aldric and Sir Valen": "They have dealt across supply ledgers and watch provisions. Aldric values Valen's clear accounts; Valen respects reliable delivery but will not mistake trade for friendship.",
+      "Aldric and Lyra": "Aldric has supplied the observatory with ordinary lamp oil, paper and small instruments. He finds Lyra's requests unusual but keeps her private research confidential.",
+      "Sir Valen and Lyra": "Valen respects Lyra's knowledge when its limits are stated. He remains cautious about experiments near people or the March's defenses.",
+      "privacy": "These public relationships are shared lore. They do not grant any NPC access to another NPC's private player conversations or memories."
+    }
+  },
+  "grounding_rules": [
+    "Treat canon as shared fictional reference. Do not present rumors as confirmed events.",
+    "If a detail is not in canon, the current conversation or the current NPC's own player-scoped memories, say it is unknown or offer clearly marked speculation.",
+    "Never use shared lore to infer private player behavior, another player's identity or another NPC's private conversation.",
+    "Players may lead creative fiction. Keep invented story details inside the current conversation unless they explicitly share a durable detail about themselves."
+  ]
+}

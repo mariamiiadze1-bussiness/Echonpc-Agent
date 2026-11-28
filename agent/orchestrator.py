@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 from typing import Any, Callable
 
-from agent.groq_client import generate_structured_turn
+from agent.groq_client import StructuredOutputUnavailable, generate_structured_turn, generate_text_reply
 from agent.memory_extractor import approved_memory_payloads
 from agent.prompts import build_messages
-from agent.schemas import AgentOutputError, NPCTurn, parse_agent_output
+from agent.schemas import AgentOutputError, EvidenceKind, NPCTurn, RelationshipEventType, RelationshipProposal, parse_agent_output
 from services.database import DatabaseUnavailable
 from services.relationships import direct_relationship_event
 
 MAX_PLAYER_MESSAGE = 1000
+logger = logging.getLogger("echonpc.agent.orchestrator")
 
 
 @dataclass(frozen=True)
@@ -39,8 +41,21 @@ def prepare_turn(
 ) -> PreparedTurn:
     clean = validate_player_message(player_message)
     messages = build_messages(profile, player_alias, clean, recent_history, memories, relationship)
-    raw = generate_structured_turn(messages)
-    output = parse_agent_output(raw, clean)
+    try:
+        raw = generate_structured_turn(messages)
+        output = parse_agent_output(raw, clean)
+    except (StructuredOutputUnavailable, AgentOutputError) as exc:
+        logger.warning("Combined NPC turn output was unusable (%s); retrying as dialogue-only", type(exc).__name__)
+        reply = generate_text_reply(messages)
+        output = NPCTurn(
+            reply=reply,
+            memories=[],
+            relationship_event=RelationshipProposal(
+                event_type=RelationshipEventType.NONE,
+                evidence_kind=EvidenceKind.NONE,
+                evidence_quote="",
+            ),
+        )
     stored_memories = approved_memory_payloads(output, clean)
     relation = direct_relationship_event(output, clean)
     return PreparedTurn(output=output, memories=stored_memories, relationship_event=relation)
