@@ -1,1 +1,54 @@
-)^²Úâž	bíbšš+µ¶¬{®)®)ím«ë†úáéÜ¡×¨¥éë¾'°³û¶Ø§‚Êr­ºÞi×^r‡^K)ík+®ŠîìiyË^uÈZ­§-z¶ŸµêåŠwœ¢{bžæ­Š‰Ü…ªÚr×«
+from __future__ import annotations
+
+import streamlit as st
+
+from components.navigation import go
+from services.authentication import VerifiedPlayer, sign_out
+from services.database import DatabaseUnavailable
+from services.guest_memory import GuestMemoryStore
+from services.interfaces import MemoryStore
+from views.authentication import clear_local_auth_state
+
+
+def render_settings(identity: VerifiedPlayer | None, store: MemoryStore | None) -> None:
+    st.markdown("<div class='eyebrow'>JOURNEY SETTINGS</div><h1 class='page-title compact-title'>Settings &amp; privacy</h1><p class='page-lede'>Manage this session and its stored game data.</p>", unsafe_allow_html=True)
+    if getattr(store, "is_guest", False):
+        st.markdown("<div class='privacy-card'><strong>Guest session privacy</strong><br>Your guest alias, conversations, memories and relationships stay temporarily in this Streamlit session and are not written to Supabase or local disk. Streamlit session state can reset if the tab closes, the browser reloads, the server restarts or the connection expires. Messages and retrieved guest memories are sent to Groq for AI inference. No session is guaranteed to persist after exit.</div>", unsafe_allow_html=True)
+        st.caption(f"Temporary guest turns used: {GuestMemoryStore(st.session_state).usage_counters()['turns']} of 20.")
+    elif identity is None:
+        st.markdown("<div class='privacy-card'><strong>Session privacy</strong><br>No conversation is stored until you enter as a guest or authenticate with a developer account. Chat messages are sent to Groq when you use an NPC.</div>", unsafe_allow_html=True)
+    else:
+        st.markdown("<div class='privacy-card'><strong>Developer account data</strong><br>Supabase Auth verifies your account. EchoNPC stores your alias, conversations, sourced memory records and relationship scores in your Supabase project. The conversation and retrieved memories needed for a reply are sent to Groq. Your Auth email is not included in prompts. There is no automatic expiry configured: data remains until you reset it here, it is deleted from the Supabase project, or the project is removed. Do not enter real-world secrets or sensitive personal information.</div>", unsafe_allow_html=True)
+    st.caption("The relationships are fictional game mechanics, not psychological measurements. Survey responses and researcher contact details are not used by this app.")
+    if store is None:
+        st.info("Enter as a guest to try temporary play, or use Developer Access for a persistent account.")
+        st.button("Open Player Profile", on_click=go, args=("Player Profile",), key="settings_profile_link")
+        return
+
+    if getattr(store, "is_guest", False):
+        with st.expander("Reset guest memory", expanded=False):
+            st.warning("This erases every guest conversation, memory, relationship and guest usage counter in this session. It does not affect any developer account.")
+            confirm_guest = st.checkbox("I understand and want to reset this guest session.", key="confirm_reset_guest")
+            if st.button("Reset guest memory", key="reset_guest_memory_button", type="primary", disabled=not confirm_guest):
+                store.reset_memory()
+                st.session_state.active_conversation_ids = {}
+                st.session_state.pop("pending_turn", None)
+                st.success("Guest memory was reset for this session.")
+        return
+
+    with st.expander("Reset all stored game data", expanded=False):
+        st.warning("This permanently deletes your EchoNPC conversations, messages, memories and relationship history for every character. It keeps your account and alias. This cannot be undone.")
+        confirm = st.checkbox("I understand and want to erase all EchoNPC game data.", key="confirm_reset_game_data")
+        if st.button("Erase all game data", key="reset_game_data_button", type="primary", disabled=not confirm):
+            try:
+                store.reset_memory()
+                st.session_state.active_conversation_ids = {}
+                st.session_state.pop("pending_turn", None)
+                st.success("Your stored EchoNPC game data was deleted.")
+            except DatabaseUnavailable as exc:
+                st.error(str(exc))
+    st.divider()
+    if st.button("Sign out", key="settings_sign_out"):
+        sign_out(st.session_state.get("auth_tokens"))
+        clear_local_auth_state()
+        st.rerun()
