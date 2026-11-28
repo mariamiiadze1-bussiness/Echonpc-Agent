@@ -194,6 +194,12 @@ body { overflow:hidden; }
 .st-key-conversation-history [data-testid="stVerticalBlock"] { gap:.35rem; }
 .empty-conversation { min-height:120px; margin:.3rem 0; }
 .st-key-room_return_map button,[class*="st-key-room_export_"] button,.st-key-room_new button { box-sizing:border-box; width:100%; height:2.25rem; min-height:2.25rem; padding:.24rem .35rem; border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:.71rem; line-height:1.1; }
+/* Small antique-gold speaker controls beside NPC replies. */
+[class*="st-key-npc-voice-"] { display:flex; justify-content:center; }
+[class*="st-key-npc-voice-"] button { box-sizing:border-box; width:1.85rem; min-width:1.85rem; height:1.85rem; min-height:1.85rem; padding:0; border:1px solid rgba(198,161,91,.52); border-radius:4px; color:#d4b675; background:linear-gradient(145deg,#19231e,#101513); box-shadow:inset 0 0 8px #0005; }
+[class*="st-key-npc-voice-"] button:hover:not(:disabled) { border-color:#e0c274; color:#f0d48f; background:#1b2821; }
+[class*="st-key-npc-voice-"] button:disabled { opacity:.38; }
+[class*="st-key-npc-voice-"] button svg { width:1rem; height:1rem; }
 /* Compact, session-persistent memory drawer for NPC interaction rooms. */
 .st-key-memory_panel_open button { box-sizing:border-box; min-width:2.65rem; width:2.65rem; height:2.65rem; min-height:2.65rem; margin-left:auto; padding:0; border:1px solid rgba(198,161,91,.55); border-radius:4px; color:#d4b675; background:linear-gradient(145deg,#19231e,#101513); font-size:1.2rem; line-height:1; box-shadow:inset 0 0 12px #0005; }
 .st-key-memory_panel_open button:hover { color:#f0d48f; border-color:#d4b675; background:#1b2821; }

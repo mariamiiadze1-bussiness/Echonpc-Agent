@@ -39,7 +39,7 @@ The service secret bypasses RLS. A bug in a privileged server path could therefo
 
 ## Data and retention
 
-Account email is used by Supabase Auth. Alias, messages, memories, relationships and timestamps are stored in the configured Supabase database. Current message plus retrieved context is sent to Groq. The app configures no automatic expiration; users can erase game data from Settings, and project owners can delete the Supabase project. Do not enter real-world sensitive information or secrets.
+Account email is used by Supabase Auth. Alias, messages, memories, relationships and timestamps are stored in the configured Supabase database. Current message plus retrieved context is sent to Groq. When a player requests voice playback, only the cleaned generated NPC reply text is sent to ElevenLabs; the app does not send prompts or retrieved memory records directly to ElevenLabs. The generated reply may itself reflect prior conversation context. Audio bytes are cached only in the current Streamlit session and are not written to the database. TTS is bounded to 20 generation attempts per session and 1,000 characters per reply; unused or failed outputs do not change conversation, memory or relationship records. The app configures no automatic expiration; users can erase game data from Settings, and project owners can delete the Supabase project. Do not enter real-world sensitive information or secrets.
 
 Signing out clears the app's local Streamlit session and asks Supabase Auth to revoke the refresh token. As with Supabase JWT sessions, an access JWT can remain valid until its expiry; the app no longer retains or sends it after logout.
 

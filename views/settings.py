@@ -13,13 +13,24 @@ from views.authentication import clear_local_auth_state
 def render_settings(identity: VerifiedPlayer | None, store: MemoryStore | None) -> None:
     st.markdown("<div class='eyebrow'>JOURNEY SETTINGS</div><h1 class='page-title compact-title'>Settings &amp; privacy</h1><p class='page-lede'>Manage this session and its stored game data.</p>", unsafe_allow_html=True)
     if getattr(store, "is_guest", False):
-        st.markdown("<div class='privacy-card'><strong>Guest session privacy</strong><br>Your guest alias, conversations, memories and relationships stay temporarily in this Streamlit session and are not written to Supabase or local disk. Streamlit session state can reset if the tab closes, the browser reloads, the server restarts or the connection expires. Messages and retrieved guest memories are sent to Groq for AI inference. No session is guaranteed to persist after exit.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='privacy-card'><strong>Guest session privacy</strong><br>Your guest alias, conversations, memories and relationships stay temporarily in this Streamlit session and are not written to Supabase or local disk. Streamlit session state can reset if the tab closes, the browser reloads, the server restarts or the connection expires. Messages and retrieved guest memories are sent to Groq for AI inference. If NPC voice is used, the generated NPC reply text is also sent to ElevenLabs for speech. No session is guaranteed to persist after exit.</div>", unsafe_allow_html=True)
         st.caption(f"Temporary guest turns used: {GuestMemoryStore(st.session_state).usage_counters()['turns']} of 20.")
     elif identity is None:
-        st.markdown("<div class='privacy-card'><strong>Session privacy</strong><br>No conversation is stored until you enter as a guest or authenticate with a developer account. Chat messages are sent to Groq when you use an NPC.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='privacy-card'><strong>Session privacy</strong><br>No conversation is stored until you enter as a guest or authenticate with a developer account. Chat messages are sent to Groq when you use an NPC. If NPC voice is enabled, the generated NPC reply text is also sent to ElevenLabs when played.</div>", unsafe_allow_html=True)
     else:
-        st.markdown("<div class='privacy-card'><strong>Developer account data</strong><br>Supabase Auth verifies your account. EchoNPC stores your alias, conversations, sourced memory records and relationship scores in your Supabase project. The conversation and retrieved memories needed for a reply are sent to Groq. Your Auth email is not included in prompts. There is no automatic expiry configured: data remains until you reset it here, it is deleted from the Supabase project, or the project is removed. Do not enter real-world secrets or sensitive personal information.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='privacy-card'><strong>Developer account data</strong><br>Supabase Auth verifies your account. EchoNPC stores your alias, conversations, sourced memory records and relationship scores in your Supabase project. The conversation and retrieved memories needed for a reply are sent to Groq. If NPC voice is used, the generated NPC reply text is sent to ElevenLabs for speech; the app does not send memory records or prompts directly to ElevenLabs, although a reply may reflect prior conversation context. Your Auth email is not included in prompts. There is no automatic expiry configured: data remains until you reset it here, it is deleted from the Supabase project, or the project is removed. Do not enter real-world secrets or sensitive personal information.</div>", unsafe_allow_html=True)
     st.caption("The relationships are fictional game mechanics, not psychological measurements. Survey responses and researcher contact details are not used by this app.")
+    st.session_state.setdefault("npc_voices_enabled", False)
+    st.session_state.setdefault("npc_voice_auto_play", False)
+    voices_enabled = st.toggle(
+        "Enable NPC Voices", key="npc_voices_enabled",
+        help="Allow NPC replies to be spoken with ElevenLabs when you press a speaker button.",
+    )
+    st.toggle(
+        "Automatic Voice Playback", key="npc_voice_auto_play", disabled=not voices_enabled,
+        help="Speak only the newest NPC response after it appears. Browser autoplay may require the small play button.",
+    )
+    st.caption("When you play a reply, its cleaned text is sent to ElevenLabs for speech; the reply may reflect prior conversation context. The app does not send prompts, system instructions, memory records or account email directly to ElevenLabs. Voice audio by ElevenLabs.")
     if store is None:
         st.info("Enter as a guest to try temporary play, or use Developer Access for a persistent account.")
         st.button("Open Player Profile", on_click=go, args=("Player Profile",), key="settings_profile_link")

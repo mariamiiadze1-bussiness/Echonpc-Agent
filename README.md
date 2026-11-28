@@ -14,7 +14,7 @@ Copy-Item .streamlit\secrets.example.toml .streamlit\secrets.toml
 streamlit run app.py
 ```
 
-Guest Mode needs a working Groq key for live NPC replies. It does not connect to Supabase, so the world map and temporary guest state remain available when Supabase is down. Without Groq, the app may render but cannot provide AI dialogue. Add service values only to the ignored local `.streamlit/secrets.toml`; never add real credentials to GitHub.
+Guest Mode needs a working Groq key for live NPC replies. It does not connect to Supabase, so the world map and temporary guest state remain available when Supabase is down. Without Groq, the app may render but cannot provide AI dialogue. Optional NPC speech uses ElevenLabs; add its API key and three distinct voice IDs to the ignored local `.streamlit/secrets.toml`, then enable voices in Settings. Voice playback is limited to 20 synthesis attempts per session and cached only in session memory. Never add real credentials to GitHub.
 
 ## Guest Mode
 
@@ -34,6 +34,11 @@ SUPABASE_PUBLISHABLE_KEY = "sb_publishable_..."
 SUPABASE_SECRET_KEY = "sb_secret_..."
 GROQ_API_KEY = "your Groq key"
 GROQ_MODEL = "openai/gpt-oss-20b"
+# Optional TTS; assign three distinct, API-accessible voice IDs.
+ELEVENLABS_API_KEY = "your ElevenLabs key"
+ALDRIC_VOICE_ID = "Aldric voice ID"
+VALEN_VOICE_ID = "Sir Valen voice ID"
+LYRA_VOICE_ID = "Lyra voice ID"
 ```
 
 The publishable (or legacy anon) key is for Auth. The Supabase secret/service-role key is server-side only and never belongs in browser code or a public repository. `research/` includes source and derived research material and is excluded from Git; verify it remains absent from staging. Review [security and privacy](docs/security.md) before sharing the app.

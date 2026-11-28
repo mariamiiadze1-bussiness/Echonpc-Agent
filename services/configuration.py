@@ -23,6 +23,7 @@ def load_runtime_secrets() -> None:
     for key in (
         "GROQ_API_KEY", "GROQ_MODEL", "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY",
         "SUPABASE_ANON_KEY", "SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY",
+        "ELEVENLABS_API_KEY", "ALDRIC_VOICE_ID", "VALEN_VOICE_ID", "LYRA_VOICE_ID",
     ):
         if key not in os.environ:
             value = setting(key)

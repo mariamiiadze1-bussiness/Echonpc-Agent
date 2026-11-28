@@ -41,10 +41,14 @@ If you already have a current local clone with an upstream, you can instead copy
    SUPABASE_SECRET_KEY = "sb_secret_..."
    GROQ_API_KEY = "your Groq key"
    GROQ_MODEL = "openai/gpt-oss-20b"
+   ELEVENLABS_API_KEY = "your ElevenLabs API key"
+   ALDRIC_VOICE_ID = "unique voice ID for Aldric"
+   VALEN_VOICE_ID = "unique voice ID for Sir Valen"
+   LYRA_VOICE_ID = "unique voice ID for Lyra"
    ```
 
    Use your actual values directly in Streamlit's Secrets editor. Never paste them into GitHub, this document, screenshots, or chat. `SUPABASE_PUBLISHABLE_KEY` (or the legacy anon key) is used by Auth; the secret/service-role key is server-only. The app reads `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` as legacy fallbacks.
-4. Save Secrets, reboot the app, and wait for the new GitHub commit to finish building. `requirements.txt` supplies Streamlit, Supabase, Groq, and the compatible `websockets` version.
+4. Save Secrets, reboot the app, and wait for the new GitHub commit to finish building. `requirements.txt` supplies Streamlit, Supabase, Groq, and the compatible `websockets` version. ElevenLabs voice keys are optional; the app uses Python's built-in HTTP client, so no additional package is required. NPC voices use the `eleven_flash_v2_5` model. Add distinct voice IDs for all three characters; never put real values in this example file.
 5. Check **Manage app → Logs** if the build or runtime fails. Auth failures log a sanitized provider message/code/status where available; they do not log passwords, keys, tokens, or email addresses.
 
 ## Supabase settings

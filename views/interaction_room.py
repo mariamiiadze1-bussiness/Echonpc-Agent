@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import uuid
 
 import streamlit as st
+import streamlit.components.v1 as components
 
 from agent.groq_client import AgentUnavailable
 from agent.orchestrator import PreparedTurn, process_turn, validate_player_message
@@ -16,6 +18,7 @@ from components.relationship_bar import render_relationship
 from services.authentication import VerifiedPlayer
 from services.database import DatabaseUnavailable
 from services.interfaces import MemoryStore
+from services.elevenlabs_voice import MAX_AUDIO_BYTES, VoiceUnavailable, synthesize_npc_speech
 from services.relationships import relationship_rules
 
 STARTERS = {
@@ -82,9 +85,19 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
             if not messages:
                 st.markdown('<div class="empty-conversation"><span class="empty-sigil">✦</span><strong>The conversation has not begun.</strong><span>Write to the character to begin. Their saved memories will be scoped to your account and this NPC.</span></div>', unsafe_allow_html=True)
             else:
+                st.session_state["_npc_voice_component_this_run"] = False
+                latest_assistant = next((row for row in reversed(messages) if row.get("role") == "assistant"), None)
+                latest_voice_key = _voice_response_key(selected, latest_assistant) if latest_assistant else ""
                 for item in messages:
                     role = item["role"]
-                    render_message(role, item["content"], name=alias if role == "user" else profile["name"])
+                    voice_control = None
+                    if role == "assistant":
+                        voice_control = lambda row=item: _render_voice_control(
+                            selected, profile["name"], row,
+                            auto_play=_voice_response_key(selected, row) == latest_voice_key,
+                        )
+                    render_message(role, item["content"], name=alias if role == "user" else profile["name"],
+                                   voice_control=voice_control)
 
         pending = st.session_state.get("pending_turn")
         if pending and pending.get("npc_id") != selected:
@@ -129,6 +142,80 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
         st.info("Guest memory is temporary in this session only. All NPC responses are AI-generated. Log in to unlock persistent memory, advanced features, and NPC export tools.")
     else:
         st.caption("Conversation and memory records are stored in Supabase. The current message and retrieved context are sent to Groq for the NPC reply.")
+
+
+def _voice_response_key(npc_id: str, message: dict | None) -> str:
+    if not message:
+        return ""
+    identity = str(message.get("message_id") or message.get("turn_id") or "")
+    content = str(message.get("content", ""))
+    return hashlib.sha256(f"{npc_id}\0{identity}\0{content}".encode("utf-8")).hexdigest()[:20]
+
+
+def _render_voice_control(npc_id: str, npc_name: str, message: dict, *, auto_play: bool) -> str | None:
+    enabled = bool(st.session_state.get("npc_voices_enabled", False))
+    auto_enabled = bool(st.session_state.get("npc_voice_auto_play", False))
+    response_key = _voice_response_key(npc_id, message)
+    if not response_key:
+        return None
+
+    clicked = st.button(
+        " ", icon=":material/volume_up:", key=f"npc-voice-{response_key}",
+        help="Play this NPC response" if enabled else "Enable NPC Voices in Settings to play",
+        disabled=not enabled,
+    )
+    auto_keys = list(st.session_state.get("npc_voice_auto_attempted", []))
+    should_auto_play = enabled and auto_enabled and auto_play and response_key not in auto_keys
+    if (not clicked and not should_auto_play) or (
+        st.session_state.get("_npc_voice_component_this_run") and not clicked
+    ):
+        return None
+    if should_auto_play:
+        auto_keys.append(response_key)
+        st.session_state.npc_voice_auto_attempted = auto_keys[-30:]
+
+    cache = st.session_state.setdefault("npc_voice_audio_cache", {})
+    audio = cache.get(response_key)
+    if audio is None:
+        attempts = int(st.session_state.get("npc_voice_generation_count", 0))
+        if attempts >= 20:
+            return "unavailable"
+        st.session_state.npc_voice_generation_count = attempts + 1
+        try:
+            audio = synthesize_npc_speech(npc_id, str(message.get("content", "")), npc_name)
+        except VoiceUnavailable:
+            return "unavailable"
+        cache[response_key] = audio
+        while len(cache) > 20:
+            cache.pop(next(iter(cache)))
+
+    try:
+        _render_compact_audio(audio)
+        st.session_state["_npc_voice_component_this_run"] = True
+    except Exception:
+        return "unavailable"
+    return "played"
+
+
+def _render_compact_audio(audio: bytes) -> None:
+    """Attempt autoplay; reveal a tiny manual play control if the browser blocks it."""
+    import base64
+
+    if not audio or len(audio) > MAX_AUDIO_BYTES:
+        return
+    encoded = base64.b64encode(audio).decode("ascii")
+    markup = f"""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{{margin:0;padding:0;background:transparent;overflow:hidden}}
+button{{display:none;box-sizing:border-box;width:30px;height:30px;padding:0;border:1px solid #c6a15b;border-radius:4px;background:#111915;color:#e0c274;font:600 15px Georgia,serif;cursor:pointer}}
+button:focus-visible{{outline:2px solid #f0d48f;outline-offset:1px}}
+</style></head><body><button id="play" type="button" title="Browser blocked autoplay. Click to play" aria-label="Play NPC voice">▶</button>
+<script>
+const audio=new Audio('data:audio/mpeg;base64,{encoded}'); audio.preload='auto'; const play=document.getElementById('play');
+const reveal=()=>{{play.style.display='inline-flex';play.style.alignItems='center';play.style.justifyContent='center';}};
+play.addEventListener('click',()=>audio.play().catch(reveal)); audio.play().catch(reveal);
+</script></body></html>"""
+    components.html(markup, height=32, scrolling=False)
 
 
 def _process_pending(store: MemoryStore, profile: dict, alias: str) -> None:
