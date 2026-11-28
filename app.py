@@ -1,6 +1,7 @@
 """EchoNPC Streamlit application with verified player identity and persistent NPC memory."""
 from __future__ import annotations
 
+import base64
 from pathlib import Path
 
 import streamlit as st
@@ -26,7 +27,21 @@ st.set_page_config(page_title="EchoNPC — Every choice leaves an echo", page_ic
 
 ROOT = Path(__file__).resolve().parent
 with (ROOT / "styles" / "global.css").open(encoding="utf-8") as css_file:
-    st.markdown("<style>" + css_file.read() + "</style>", unsafe_allow_html=True)
+    stylesheet = css_file.read()
+font_source = "local('MedievalSharp'),local('MedievalSharp Regular')"
+for font_name, mime_type, font_format in (
+    ("MedievalSharp-Regular.woff2", "font/woff2", "woff2"),
+    ("MedievalSharp-Regular.woff", "font/woff", "woff"),
+    ("MedievalSharp.ttf", "font/ttf", "truetype"),
+    ("MedievalSharp-Regular.otf", "font/otf", "opentype"),
+):
+    font_path = ROOT / "assets" / "fonts" / font_name
+    if font_path.is_file():
+        encoded_font = base64.b64encode(font_path.read_bytes()).decode("ascii")
+        font_source = f"url(data:{mime_type};base64,{encoded_font}) format('{font_format}')"
+        break
+stylesheet = stylesheet.replace("__HEADING_FONT_SOURCE__", font_source)
+st.markdown("<style>" + stylesheet + "</style>", unsafe_allow_html=True)
 
 load_runtime_secrets()
 initialize_voice_preferences(st.session_state)
@@ -104,3 +119,4 @@ else:
         st.session_state.page = "World Map"
         st.rerun()
     render_footer()
+
