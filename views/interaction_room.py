@@ -58,7 +58,8 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
         return
 
     st.markdown(f'<div class="room-heading"><span class="eyebrow">{SCENE_LABELS[selected]}</span><h1>{html.escape(profile["name"])}</h1><span>{html.escape(profile["role"])}</span></div>', unsafe_allow_html=True)
-    left, center, right = st.columns([.92, 2.2, 1.0], gap="small")
+    panel_expanded = st.session_state.setdefault("memory_panel_expanded", False)
+    left, center, right = st.columns([.92, 2.55 if panel_expanded else 3.35, 1.0 if panel_expanded else .24], gap="small")
     with left:
         portrait = portrait_path(selected)
         if portrait.exists():
@@ -116,7 +117,10 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
                 st.error(str(exc))
 
     with right:
-        _render_memory_panel(store, profile, selected, messages)
+        if panel_expanded:
+            _render_memory_panel(store, selected)
+        else:
+            st.button("▤", key="memory_panel_open", help="Memory & Relationship", width="stretch", on_click=_set_memory_panel, args=(True,))
     notice = st.session_state.get("turn_notice")
     if notice and notice.get("npc_id") == selected:
         st.caption(f"Turn saved. New memory records: {notice['memories_saved']}." + (" Relationship updated." if notice["relationship_updated"] else ""))
@@ -160,26 +164,37 @@ def _save_pending_prepared(prepared: PreparedTurn) -> None:
         st.session_state.pending_turn = pending
 
 
-def _render_memory_panel(store: MemoryStore, profile: dict, npc_id: str, messages: list[dict]) -> None:
-    with st.expander("✧ Memory & relationship", expanded=False):
+def _render_memory_panel(store: MemoryStore, npc_id: str) -> None:
+    title, collapse = st.columns([5, 1], vertical_alignment="center", gap="small")
+    with title:
+        st.markdown("<div class='memory-panel-title'>✧ Memory &amp; Relationship</div>", unsafe_allow_html=True)
+    with collapse:
+        st.button("×", key="memory_panel_close", help="Collapse Memory & Relationship", width="stretch", on_click=_set_memory_panel, args=(False,))
+
+    with st.container(height=430, border=True, key="memory-panel-content"):
         try:
-            last_player_message = next((item["content"] for item in reversed(messages) if item["role"] == "user"), "")
-            memories = store.relevant_memories(npc_id, last_player_message, limit=6)
+            memories = store.list_memories(npc_id, limit=500)
             relationship = store.get_relationship(npc_id)
+            st.caption(f"{len(memories)} saved memor{'y' if len(memories) == 1 else 'ies'}")
             if not memories:
                 st.markdown('<div class="memory-empty"><div class="memory-seal">⌁</div><strong>No memories recorded for this character.</strong><p>Only sourced records from your messages appear here.</p></div>', unsafe_allow_html=True)
             else:
                 for item in memories:
                     content = item.get("content") or {}
-                    st.markdown(f"**{html.escape(item['memory_type'].replace('_', ' ').title())} · {html.escape(item['status'].replace('_', ' '))}**")
+                    kind = html.escape(str(item.get("memory_type", "memory")).replace("_", " ").title())
+                    status = html.escape(str(item.get("status", "reported")).replace("_", " "))
+                    st.markdown(f"**{kind} · {status}**")
                     st.write(content.get("summary", "Recorded player statement."))
                     quote = content.get("evidence_quote", "")
                     if quote:
-                        st.caption(f"Source: ‘{quote}’ · player-reported, not independently verified")
+                        st.caption(f"Source: ‘{html.escape(str(quote))}’ · player-reported, not independently verified")
             render_relationship(relationship_rules(), int(relationship["trust_score"]), illustrative=False)
-            st.caption("Fictional game mechanic; not a psychological measurement. Unverified player reports do not change trust.")
         except DatabaseUnavailable as exc:
             st.error(str(exc))
+
+
+def _set_memory_panel(expanded: bool) -> None:
+    st.session_state.memory_panel_expanded = expanded
 
 
 def _render_scene(profile: dict) -> None:
