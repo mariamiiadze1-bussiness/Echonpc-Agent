@@ -12,6 +12,7 @@ from services.configuration import load_runtime_secrets
 from services.database import DatabaseUnavailable, SupabaseMemoryStore
 from services.guest_memory import GuestMemoryStore
 from services.store_factory import select_memory_store
+from services.voice_preferences import initialize_voice_preferences
 from views.about import render_about
 from views.authentication import finish_pending_profile_alias, render_player_entry
 from views.home import render_home
@@ -28,6 +29,7 @@ with (ROOT / "styles" / "global.css").open(encoding="utf-8") as css_file:
     st.markdown("<style>" + css_file.read() + "</style>", unsafe_allow_html=True)
 
 load_runtime_secrets()
+initialize_voice_preferences(st.session_state)
 characters = load_characters()
 st.session_state.setdefault("page", "Opening")
 st.session_state.setdefault("selected_npc", "merchant_01")

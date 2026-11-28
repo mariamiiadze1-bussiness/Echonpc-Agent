@@ -7,6 +7,13 @@ from services.authentication import VerifiedPlayer, sign_out
 from services.database import DatabaseUnavailable
 from services.guest_memory import GuestMemoryStore
 from services.interfaces import MemoryStore
+from services.voice_preferences import (
+    AUTO_PLAY_WIDGET_KEY,
+    ENABLED_WIDGET_KEY,
+    prepare_voice_preference_widgets,
+    save_auto_play_preference as _save_auto_play_preference,
+    save_voice_enabled_preference as _save_voice_enabled_preference,
+)
 from views.authentication import clear_local_auth_state
 
 
@@ -20,14 +27,17 @@ def render_settings(identity: VerifiedPlayer | None, store: MemoryStore | None) 
     else:
         st.markdown("<div class='privacy-card'><strong>Developer account data</strong><br>Supabase Auth verifies your account. EchoNPC stores your alias, conversations, sourced memory records and relationship scores in your Supabase project. The conversation and retrieved memories needed for a reply are sent to Groq. If NPC voice is used, the generated NPC reply text is sent to ElevenLabs for speech; the app does not send memory records or prompts directly to ElevenLabs, although a reply may reflect prior conversation context. Your Auth email is not included in prompts. There is no automatic expiry configured: data remains until you reset it here, it is deleted from the Supabase project, or the project is removed. Do not enter real-world secrets or sensitive personal information.</div>", unsafe_allow_html=True)
     st.caption("The relationships are fictional game mechanics, not psychological measurements. Survey responses and researcher contact details are not used by this app.")
-    st.session_state.setdefault("npc_voices_enabled", False)
-    st.session_state.setdefault("npc_voice_auto_play", False)
+    # Streamlit deletes widget-owned state when this page is no longer rendered.
+    # Keep the actual preferences under separate, non-widget session keys.
+    prepare_voice_preference_widgets(st.session_state)
     voices_enabled = st.toggle(
-        "Enable NPC Voices", key="npc_voices_enabled",
+        "Enable NPC Voices", key=ENABLED_WIDGET_KEY, on_change=_save_voice_enabled,
         help="Allow NPC replies to be spoken with ElevenLabs when you press a speaker button.",
     )
     st.toggle(
-        "Automatic Voice Playback", key="npc_voice_auto_play", disabled=not voices_enabled,
+        "Automatic Voice Playback", key=AUTO_PLAY_WIDGET_KEY,
+        on_change=_save_auto_play,
+        disabled=not voices_enabled,
         help="Speak only the newest NPC response after it appears. Browser autoplay may require the small play button.",
     )
     st.caption("When you play a reply, its cleaned text is sent to ElevenLabs for speech; the reply may reflect prior conversation context. The app does not send prompts, system instructions, memory records or account email directly to ElevenLabs. Voice audio by ElevenLabs.")
@@ -63,3 +73,11 @@ def render_settings(identity: VerifiedPlayer | None, store: MemoryStore | None) 
         sign_out(st.session_state.get("auth_tokens"))
         clear_local_auth_state()
         st.rerun()
+
+
+def _save_voice_enabled() -> None:
+    _save_voice_enabled_preference(st.session_state)
+
+
+def _save_auto_play() -> None:
+    _save_auto_play_preference(st.session_state)
