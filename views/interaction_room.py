@@ -22,11 +22,6 @@ from services.interfaces import MemoryStore
 from services.elevenlabs_voice import MAX_AUDIO_BYTES, VoiceUnavailable, clean_dialogue_for_speech, synthesize_npc_speech
 from services.relationships import relationship_rules
 
-STARTERS = {
-    "merchant_01": ["Introduce yourself", "Ask about his wares", "Offer help", "Does he remember you?"],
-    "knight_01": ["Ask about his mission", "Offer your loyalty", "Ask about the kingdom", "Recall a promise"],
-    "mage_01": ["Ask about ancient magic", "Share a secret", "A mysterious discovery", "Forbidden knowledge"],
-}
 SCENE_LABELS = {"merchant_01": "THE LANTERN LEDGER · MERCHANT’S HALL", "knight_01": "THE ASHEN MARCH · GREAT HALL", "mage_01": "THE DROWNED OBSERVATORY · ARCHIVE"}
 
 
@@ -82,7 +77,7 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
 
     with center:
         _render_scene(profile)
-        with st.container(height=350, border=True, key="conversation-history"):
+        with st.container(height=500, border=True, key="conversation-history"):
             if not messages:
                 st.markdown('<div class="empty-conversation"><span class="empty-sigil">✦</span><strong>The conversation has not begun.</strong><span>Write to the character to begin. Their saved memories will be scoped to your account and this NPC.</span></div>', unsafe_allow_html=True)
             else:
@@ -111,11 +106,6 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
             if st.button("Retry this turn", key="retry_pending_turn", type="primary"):
                 _process_pending(store, profile, alias)
 
-        st.markdown('<div class="starter-label">A WORD TO BEGIN</div>', unsafe_allow_html=True)
-        starter_cols = st.columns(2, gap="small")
-        for index, starter in enumerate(STARTERS[selected]):
-            with starter_cols[index % 2]:
-                st.button(starter, key=f"starter_{selected}_{index}", width="stretch", disabled=bool(pending), on_click=_set_starter, args=(selected, starter))
         with st.form(f"message_form_{selected}", clear_on_submit=True):
             message = st.text_input("Your message", key=f"message_input_{selected}", placeholder=f"Write to {profile['name']}…", label_visibility="collapsed", max_chars=1000, disabled=bool(pending))
             send = st.form_submit_button("Send message  ↗", type="primary", width="stretch", disabled=bool(pending))
@@ -352,10 +342,6 @@ def _render_scene(profile: dict) -> None:
     st.markdown(f'<section class="scene-banner" style="{style}"><span>{SCENE_LABELS[profile["npc_id"]]}</span></section>', unsafe_allow_html=True)
 
 
-def _set_starter(npc_id: str, starter: str) -> None:
-    st.session_state[f"message_input_{npc_id}"] = starter
-
-
 def _request_export(npc_id: str, identity: VerifiedPlayer | None) -> None:
     st.session_state.pending_export_npc = npc_id
     if identity is None:
@@ -371,3 +357,4 @@ def _enter_guest_from_room() -> None:
     store = GuestMemoryStore(st.session_state)
     st.session_state.player = {"guest_id": store.guest_id, "alias": store.alias}
     st.session_state.page = "World Map"
+
