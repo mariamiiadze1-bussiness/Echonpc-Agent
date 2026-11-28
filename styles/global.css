@@ -200,6 +200,33 @@ body { overflow:hidden; }
 .map-selected span { color:#b9b4a5; font-size:.7rem; letter-spacing:0; }
 .st-key-map-navigation-actions { display:none !important; }
 
+/* Guest-safe, static preview for the authenticated NPC Export Studio. */
+.st-key-export-gate-shell { position:relative; isolation:isolate; min-height:460px; margin:.8rem 0 1rem; overflow:hidden; }
+.st-key-export-gate-shell > [data-testid="stVerticalBlock"] { position:relative; min-height:460px; }
+.export-gate-preview { box-sizing:border-box; min-height:460px; padding:clamp(1rem,3vw,2rem); border:1px solid rgba(198,161,91,.38); background:linear-gradient(145deg,#151d19,#0d1210); color:#cfc8b3; filter:blur(3px); opacity:.5; pointer-events:none; user-select:none; }
+.export-preview-top { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.export-preview-top span,.export-preview-badge { color:#b79a5d; font-size:.58rem; letter-spacing:.14em; }
+.export-preview-top h2 { margin:.35rem 0 0; color:#e4d8b9; font:600 1.45rem Cinzel,Georgia,serif; }
+.export-preview-badge { padding:.45rem .6rem; border:1px solid rgba(198,161,91,.3); }
+.export-preview-rule { height:1px; margin:1rem 0; background:rgba(198,161,91,.3); }
+.export-preview-columns { display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(1rem,3vw,2.5rem); }
+.export-preview-columns h3 { color:#d9bd76; font:600 .9rem Cinzel,Georgia,serif; margin:.2rem 0 .85rem; }
+.export-preview-columns label { display:block; margin:.55rem 0 .25rem; color:#b9b4a5; font-size:.68rem; }
+.export-preview-field { min-height:2.25rem; padding:.55rem .7rem; border:1px solid #465047; border-radius:3px; background:#111614; color:#8e9187; font-size:.72rem; }
+.export-preview-field.export-preview-tall { min-height:3.8rem; }
+.export-preview-check { margin:.55rem 0; color:#a9a898; font-size:.73rem; }
+.export-preview-range { height:4px; margin:.75rem 0; background:#373b34; }
+.export-preview-range i { display:block; width:52%; height:100%; background:#9f8249; }
+.export-preview-download { margin-top:1rem; padding:.7rem; border:1px solid rgba(198,161,91,.4); text-align:center; color:#b9a16b; font-size:.72rem; }
+.st-key-export-gate-overlay { position:absolute!important; z-index:3; inset:0; box-sizing:border-box; display:flex; align-items:center; justify-content:center; margin:0!important; padding:clamp(1rem,4vw,2.4rem); overflow:hidden; border:1px solid rgba(198,161,91,.5); background:rgba(10,13,12,.78); backdrop-filter:blur(1px); }
+.st-key-export-gate-overlay > [data-testid="stVerticalBlock"] { width:min(100%,700px); align-items:center; justify-content:center; gap:.75rem; }
+.export-gate-message { max-width:660px; margin:0 auto; text-align:center; }
+.export-gate-lock { display:block; width:2rem; height:2rem; margin:0 auto .8rem; fill:none; stroke:#c5a563; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
+.export-gate-message h2 { margin:.1rem 0 .65rem; color:#e3d6b7; font:600 clamp(1.25rem,2.5vw,1.7rem)/1.25 Cinzel,Georgia,serif; }
+.export-gate-message p { max-width:620px; margin:0 auto; color:#d1c8b2; font-size:.88rem; line-height:1.65; }
+.st-key-export-gate-actions { width:min(100%,570px); margin:.35rem auto 0; }
+.st-key-export-gate-actions button { min-height:2.65rem; padding:.45rem .65rem; border-radius:3px; font-size:.75rem; }
+
 /* Stationary interaction-room frame */
 .room-heading { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:.75rem; row-gap:.3rem; margin:0 0 .4rem; padding:.15rem .3rem .45rem; line-height:1.35; }
 .room-heading h1 { font-size:1.5rem; line-height:1.2; margin:0; }
@@ -256,6 +283,12 @@ body { overflow:hidden; }
  .brand-lockup { box-sizing:border-box; min-height:3rem; margin:0 0 .55rem; padding-bottom:.4rem; line-height:1.2; }
  .brand-lockup small { margin-top:.38rem; line-height:1.3; }
  [class*="st-key-nav_"] button { height:2rem; min-height:2rem; font-size:.59rem; padding:.15rem .12rem; white-space:normal; line-height:1.1; }
+ .export-preview-columns { grid-template-columns:1fr; gap:.65rem; }
+ .export-gate-preview { min-height:570px; padding:.8rem; }
+ .export-preview-top { align-items:flex-start; }
+ .export-preview-badge { max-width:90px; font-size:.43rem; line-height:1.4; }
+ .st-key-export-gate-overlay { padding:.75rem; }
+ .st-key-export-gate-actions [data-testid="stHorizontalBlock"] { flex-direction:column; gap:.45rem; }
  .session-ribbon { font-size:.49rem; }
  .opening-scene { height:70dvh; min-height:350px; margin:.8rem auto .45rem; padding:1.4rem; background-position:59% center; }
  .opening-copy h1 { font-size:clamp(3.6rem,17vw,6rem); }

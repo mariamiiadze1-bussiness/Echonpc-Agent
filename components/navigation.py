@@ -76,12 +76,8 @@ def render_navigation() -> None:
 
 
 def _open_export() -> None:
-    if st.session_state.get("auth_tokens"):
-        st.session_state.page = "NPC Export Studio"
-        return
     st.session_state.pending_export_npc = st.session_state.get("selected_npc", "merchant_01")
-    st.session_state.export_access_notice = True
-    st.session_state.page = "Player Profile"
+    st.session_state.page = "NPC Export Studio"
 
 
 def _exit_guest() -> None:
@@ -111,3 +107,4 @@ def render_scene_fade() -> None:
 
 def render_footer() -> None:
     st.markdown('<footer class="game-footer"><span>ECHONPC · A MEMORY SYSTEM PROTOTYPE</span><span>AI and storage require configured Groq and Supabase credentials.</span></footer>', unsafe_allow_html=True)
+

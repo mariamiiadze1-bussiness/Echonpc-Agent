@@ -344,11 +344,7 @@ def _render_scene(profile: dict) -> None:
 
 def _request_export(npc_id: str, identity: VerifiedPlayer | None) -> None:
     st.session_state.pending_export_npc = npc_id
-    if identity is None:
-        st.session_state.export_access_notice = True
-        st.session_state.page = "Player Profile"
-    else:
-        st.session_state.page = "NPC Export Studio"
+    st.session_state.page = "NPC Export Studio"
     st.rerun()
 
 
