@@ -9,11 +9,11 @@ from components.navigation import travel_to
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCATIONS = [
-    ("Merchant’s Tavern", "♨", "A place of bargains, promises and forgotten debts.", "merchant"),
-    ("Knight’s Castle", "♜", "A fortress where honour, courage and loyalty determine your fate.", "castle"),
-    ("Mage’s Tower", "✧", "An ancient sanctuary of secrets, knowledge and mysterious discoveries.", "tower"),
-    ("Memory Archive", "⌘", "Discover the memories and consequences of your previous encounters.", "archive"),
-    ("Realm Entrance", "⌖", "Return to the beginning of your journey.", "entrance"),
+    ("Merchant’s Tavern", "♨", "merchant"),
+    ("Knight’s Castle", "♜", "castle"),
+    ("Mage’s Tower", "✧", "tower"),
+    ("Memory Archive", "⌘", "archive"),
+    ("Realm Entrance", "⌖", "entrance"),
 ]
 
 
@@ -27,11 +27,10 @@ def render_world_map() -> None:
 
     with st.container(key="world-map-layout"):
         st.markdown('<div class="map-mobile-art-space" aria-hidden="true"></div>', unsafe_allow_html=True)
-        for name, icon, description, key in LOCATIONS:
+        for name, icon, key in LOCATIONS:
             with st.container(key=f"map-location-{key}"):
                 selected = st.session_state.get("map_selected") == name
                 st.button(f"{icon}  {name}", key=f"map_pick_{key}", type="primary" if selected else "secondary", on_click=_select_destination, args=(name,), width="stretch")
-                st.markdown(f'<div class="map-location-desc">{description}</div>', unsafe_allow_html=True)
 
     selected_name = st.session_state.get("map_selected")
     if selected_name:
