@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from urllib.error import HTTPError
 
 import pytest
 
@@ -57,7 +58,7 @@ def test_request_sends_only_clean_reply_with_flash_model(monkeypatch):
         def __exit__(self, *_args): return False
         def read(self, size):
             captured["read_limit"] = size
-            return b"fake mp3 audio"
+            return b"ID3fake mp3 audio"
 
     def fake_urlopen(request, timeout):
         captured["request"] = request
@@ -68,7 +69,7 @@ def test_request_sends_only_clean_reply_with_flash_model(monkeypatch):
     result = voice.synthesize_npc_speech("knight_01", "**Hold the line.**", "Sir Valen")
     request = captured["request"]
     body = json.loads(request.data)
-    assert result == b"fake mp3 audio"
+    assert result == b"ID3fake mp3 audio"
     assert "voice-valen" in request.full_url
     assert request.get_header("Xi-api-key") == values["ELEVENLABS_API_KEY"]
     assert body["text"] == "Hold the line."
@@ -85,6 +86,30 @@ def test_http_failure_is_safely_reported(monkeypatch):
     monkeypatch.setattr(voice, "urlopen", failed)
     with pytest.raises(voice.VoiceUnavailable):
         voice.synthesize_npc_speech("mage_01", "The stars remember.", "Lyra")
+
+
+def test_provider_error_detail_logs_readable_message_without_credentials():
+    from io import BytesIO
+    body = json.dumps({"detail": {"status": "payment_required", "message": "Insufficient credits for key secret-verylongcredential123456789012345678901234567890123456789"}}).encode()
+    error = HTTPError("https://api.elevenlabs.io", 402, "Payment Required", {}, BytesIO(body))
+    code, message = voice._provider_error_detail(error)
+    assert code == "payment_required"
+    assert "Insufficient credits" in message
+    assert "secret-verylongcredential" not in message
+
+
+def test_http_diagnostic_reports_status_and_sanitized_provider_message(monkeypatch, caplog):
+    from io import BytesIO
+    values = _configured(monkeypatch)
+    response = {"detail": {"status": "payment_required", "message": "Upgrade account; supplied key " + values["ELEVENLABS_API_KEY"]}}
+    def failed(*_args, **_kwargs):
+        raise HTTPError("https://api.elevenlabs.io", 402, "Payment Required", {}, BytesIO(json.dumps(response).encode()))
+    monkeypatch.setattr(voice, "urlopen", failed)
+    with pytest.raises(voice.VoiceUnavailable):
+        voice.synthesize_npc_speech("merchant_01", "Hello.", "Aldric")
+    assert "HTTP 402, code=payment_required" in caplog.text
+    assert "Upgrade account" in caplog.text
+    assert values["ELEVENLABS_API_KEY"] not in caplog.text
 
 
 class _State(dict):
@@ -111,11 +136,24 @@ def test_missing_voice_credentials_do_not_interrupt_dialogue(monkeypatch):
     monkeypatch.setattr(interaction_room, "st", _FakeStreamlit(state))
     monkeypatch.setattr(interaction_room, "synthesize_npc_speech",
                         lambda *_args: (_ for _ in ()).throw(voice.VoiceUnavailable()))
+    fallback = []
+    monkeypatch.setattr(interaction_room, "_render_browser_speech",
+                        lambda *args, **kwargs: fallback.append((args, kwargs)))
     result = interaction_room._render_voice_control(
         "merchant_01", "Aldric", {"turn_id": "turn-1", "content": "Good evening."}, auto_play=False,
     )
-    assert result == "unavailable"
+    assert result == "browser"
+    assert fallback
     assert state["npc_voice_generation_count"] == 1
+
+
+def test_browser_speech_profiles_are_distinct_and_markup_escapes_dialogue():
+    from views.interaction_room import _browser_speech_markup, _browser_voice_profile
+    profiles = [_browser_voice_profile(npc) for npc in ("merchant_01", "knight_01", "mage_01")]
+    assert len({(pitch, rate) for _terms, pitch, rate in profiles}) == 3
+    markup = _browser_speech_markup("merchant_01", "Aldric", "</script><script>alert(1)</script>", automatic=True)
+    assert "</script><script>alert(1)" not in markup
+    assert "pitch=0.86" in markup
 
 
 def test_replay_reuses_session_audio_without_another_api_request(monkeypatch):
@@ -142,4 +180,4 @@ def test_session_usage_cap_blocks_additional_generation(monkeypatch):
     result = interaction_room._render_voice_control(
         "mage_01", "Lyra", {"turn_id": "turn-3", "content": "The stars remember."}, auto_play=False,
     )
-    assert result == "unavailable"
+    assert result == "browser"

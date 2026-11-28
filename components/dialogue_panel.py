@@ -22,6 +22,8 @@ def render_message(role: str, content: str, name: str | None = None, avatar: str
                 result = voice_control()
             if result == "played":
                 st.caption("AI voice generated with ElevenLabs.")
+            elif result == "browser":
+                st.caption("Using your browser’s built-in voice. If it does not start automatically, press play.")
             elif result == "unavailable":
                 st.caption("Voice temporarily unavailable.")
         else:

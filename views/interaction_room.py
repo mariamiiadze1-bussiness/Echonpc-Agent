@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import html
+import json
 import uuid
 
 import streamlit as st
@@ -18,7 +19,7 @@ from components.relationship_bar import render_relationship
 from services.authentication import VerifiedPlayer
 from services.database import DatabaseUnavailable
 from services.interfaces import MemoryStore
-from services.elevenlabs_voice import MAX_AUDIO_BYTES, VoiceUnavailable, synthesize_npc_speech
+from services.elevenlabs_voice import MAX_AUDIO_BYTES, VoiceUnavailable, clean_dialogue_for_speech, synthesize_npc_speech
 from services.relationships import relationship_rules
 
 STARTERS = {
@@ -179,12 +180,14 @@ def _render_voice_control(npc_id: str, npc_name: str, message: dict, *, auto_pla
     if audio is None:
         attempts = int(st.session_state.get("npc_voice_generation_count", 0))
         if attempts >= 20:
-            return "unavailable"
+            _render_browser_speech(npc_id, npc_name, str(message.get("content", "")), automatic=should_auto_play or clicked)
+            return "browser"
         st.session_state.npc_voice_generation_count = attempts + 1
         try:
             audio = synthesize_npc_speech(npc_id, str(message.get("content", "")), npc_name)
         except VoiceUnavailable:
-            return "unavailable"
+            _render_browser_speech(npc_id, npc_name, str(message.get("content", "")), automatic=should_auto_play or clicked)
+            return "browser"
         cache[response_key] = audio
         while len(cache) > 20:
             cache.pop(next(iter(cache)))
@@ -193,7 +196,8 @@ def _render_voice_control(npc_id: str, npc_name: str, message: dict, *, auto_pla
         _render_compact_audio(audio)
         st.session_state["_npc_voice_component_this_run"] = True
     except Exception:
-        return "unavailable"
+        _render_browser_speech(npc_id, npc_name, str(message.get("content", "")), automatic=should_auto_play or clicked)
+        return "browser"
     return "played"
 
 
@@ -216,6 +220,60 @@ const reveal=()=>{{play.style.display='inline-flex';play.style.alignItems='cente
 play.addEventListener('click',()=>audio.play().catch(reveal)); audio.play().catch(reveal);
 </script></body></html>"""
     components.html(markup, height=32, scrolling=False)
+
+
+def _browser_voice_profile(npc_id: str) -> tuple[list[str], float, float]:
+    """Prefer different browser voices and vocal ranges for the three NPCs."""
+    profiles = {
+        "merchant_01": (["george", "daniel", "david", "male"], 0.86, 0.92),
+        "knight_01": (["david", "daniel", "alex", "male"], 0.72, 0.87),
+        "mage_01": (["samantha", "zira", "female", "serena"], 1.16, 0.97),
+    }
+    return profiles.get(npc_id, ([], 1.0, 1.0))
+
+
+def _browser_speech_markup(npc_id: str, npc_name: str, text: str, *, automatic: bool) -> str:
+    spoken = clean_dialogue_for_speech(text, npc_name)
+    terms, pitch, rate = _browser_voice_profile(npc_id)
+    # Escape HTML script terminators while preserving JSON-safe text.
+    safe_text = json.dumps(spoken, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    safe_terms = json.dumps(terms)
+    auto = "true" if automatic else "false"
+    return f"""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+html,body{{margin:0;padding:0;background:transparent;overflow:hidden}}
+button{{display:none;box-sizing:border-box;width:30px;height:30px;padding:0;border:1px solid #c6a15b;border-radius:4px;background:#111915;color:#e0c274;font:600 15px Georgia,serif;cursor:pointer}}
+button:focus-visible{{outline:2px solid #f0d48f;outline-offset:1px}} #status{{font:12px Georgia,serif;color:#c6a15b}}
+</style></head><body><button id="play" type="button" title="Play with browser speech" aria-label="Play NPC voice">▶</button><span id="status"></span>
+<script>
+const text={safe_text}, preferred={safe_terms}, pitch={pitch}, rate={rate}, automatic={auto};
+const button=document.getElementById('play'), status=document.getElementById('status');
+const reveal=()=>{{button.style.display='inline-flex';button.style.alignItems='center';button.style.justifyContent='center';}};
+if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){{status.textContent='Browser speech is not supported.';}}
+else {{
+  const synth=window.speechSynthesis;
+  const say=()=>{{
+    if(!text){{status.textContent='No dialogue to speak.';return;}}
+    synth.cancel();
+    const utterance=new SpeechSynthesisUtterance(text); utterance.pitch=pitch; utterance.rate=rate;
+    const voices=synth.getVoices();
+    const match=voices.find(v=>preferred.some(term=>v.name.toLowerCase().includes(term))) || voices.find(v=>/^en/i.test(v.lang)) || voices[0];
+    if(match) utterance.voice=match;
+    utterance.onerror=()=>{{status.textContent='Use the play button to retry browser speech.';reveal();}};
+    utterance.onstart=()=>{{if(window._voiceFallbackTimer)clearTimeout(window._voiceFallbackTimer);}};
+    synth.speak(utterance);
+    if(automatic) window._voiceFallbackTimer=setTimeout(reveal,1500); else reveal();
+  }};
+  button.addEventListener('click',say);
+  window.addEventListener('pagehide',()=>synth.cancel());
+  if(automatic) setTimeout(say,100); else reveal();
+}}
+</script></body></html>"""
+
+
+def _render_browser_speech(npc_id: str, npc_name: str, text: str, *, automatic: bool) -> None:
+    markup = _browser_speech_markup(npc_id, npc_name, text, automatic=automatic)
+    components.html(markup, height=34, scrolling=False)
+    st.session_state["_npc_voice_component_this_run"] = True
 
 
 def _process_pending(store: MemoryStore, profile: dict, alias: str) -> None:
