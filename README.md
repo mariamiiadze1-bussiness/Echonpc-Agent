@@ -1,68 +1,99 @@
-# EchoNPC — persistent NPC memory prototype
+# EchoNPC — Guest Play and Portable NPCs
 
-**Every choice leaves an echo.** EchoNPC is a Streamlit RPG prototype where three fictional NPCs can recall a signed-in player's earlier conversations and sourced claims. Player memory is private to one Supabase Auth account and one NPC. The app uses Groq for dialogue and Supabase for authentication and persistent storage.
-
-## Project contents
-
-- `app.py`, `views/`, `components/`, `styles/`: Streamlit app and existing visual design.
-- `data/characters.json`: three authored NPC profiles.
-- `data/dialogues_reference.json`: 45 synthetic development scenarios.
-- `data/dialogues_evaluation.json`: 15 held-out synthetic scenarios. Production code never loads this file.
-- `database/schema.sql`: tables, row-level security, grants, atomic turn persistence and game-data reset functions.
-- `agent/`: Groq prompts/client, strict output schema, memory extraction and turn orchestration.
-- `services/`: verified Auth identity, player-scoped database facade, memory retrieval and relationship rules.
-- `tests/`: offline tests; no credentials or live calls required.
-- `notebooks/EchoNPC_Agent_Testing.ipynb`: optional Google Colab test guide using Colab Secrets.
-- `docs/`: architecture, privacy, setup and testing notes.
-- `STREAMLIT_DEPLOYMENT.md`: private GitHub repository and Streamlit Community Cloud setup.
-
-All example players, events and dialogue scenarios in the datasets are fictional synthetic material. They are not survey answers or model training data.
+**Every choice leaves an echo.** EchoNPC is a medieval fantasy RPG prototype with three AI NPCs, a world map, relationship state, and player-scoped memory. Visitors can try the experience in temporary Guest Mode. Developers can authenticate with Supabase, customize the original NPC templates, test a temporary dialogue, and download JSON, text prompt, or a portable Python ZIP package.
 
 ## Run locally
 
-Python 3.11 or newer is required.
+Python 3.11 or newer is recommended.
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 Copy-Item .streamlit\secrets.example.toml .streamlit\secrets.toml
-```
-
-Edit `.streamlit/secrets.toml` locally with the Supabase URL, publishable key, server secret key and Groq API key. Follow [Supabase setup](docs/supabase_setup.md) and [Groq setup](docs/groq_setup.md). These are server-side secrets: do not commit or share `secrets.toml`.
-
-```powershell
 streamlit run app.py
 ```
 
-Without service credentials, the app can render its local opening/interface, but signup, dialogue generation and persistence will not work. Never enter real-world sensitive information in this research prototype.
+Guest Mode needs a working Groq key for live NPC replies. It does not connect to Supabase, so the world map and temporary guest state remain available when Supabase is down. Without Groq, the app may render but cannot provide AI dialogue. Add service values only to the ignored local `.streamlit/secrets.toml`; never add real credentials to GitHub.
 
-## Configure services
+## Guest Mode
 
-1. Create a Supabase project, run `database/schema.sql` in its SQL Editor, and configure Email Auth and Data API as described in [docs/supabase_setup.md](docs/supabase_setup.md).
-2. Create a Groq API key and add it to the local Streamlit secrets file as described in [docs/groq_setup.md](docs/groq_setup.md).
-3. Create a test account, exercise a memory across two conversations, inspect Memory Journal, then erase the test data in Settings.
+Choose **Enter as Guest**, optionally enter an alias, then use the existing world map. NPC conversations, memories, promises, decisions, relationships, location, and usage counters remain isolated in Streamlit session state through normal reruns and in-app navigation. Starting a conversation with an NPC preserves that guest's longer-term NPC memories, and changing NPC preserves the other NPC's records. The guest limit is 20 player turns per session and four messages per minute.
 
-The Auth email is not stored in app tables or sent to Groq. Alias, dialogue, sourced memory claims and game relationship data are stored in the configured Supabase project. Current conversation context and selected sourced memories are sent to Groq to generate a response. No automatic data expiration is configured; users can reset game data in Settings. See [docs/security.md](docs/security.md).
+Guest records are not written to Supabase or a local database. They are held in the Streamlit server session and can disappear when the tab closes, the browser reloads, the server restarts, or the session expires. Guest messages and selected context are sent to Groq to generate replies. Use fictional information. **Settings → Reset Guest Memory** erases the current guest session after confirmation.
 
-The EchoNPC research survey is a separate site/data flow and is not connected to this prototype.
+## Developer Access and authentication
 
-Research workbooks, cleaned survey responses and derived analysis in `research/` are intentionally excluded from Git. Keep this app repository separate from the survey repository and private during testing.
+Developer Access opens the account screen. Registration uses Supabase Auth `sign_up`; login uses `sign_in_with_password`. After email confirmation is disabled in Supabase, signup should return a session and route to the world map. A guest session is not copied to an account during login. Export access requires a verified Supabase Auth session; a hidden download control alone is not the access check.
 
-## Validate locally
+Configure Auth and database permissions by following [Supabase setup](docs/supabase_setup.md). Add the same top-level values to local `.streamlit/secrets.toml` and Streamlit Community Cloud secrets:
+
+```toml
+SUPABASE_URL = "https://your-project-ref.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_..."
+SUPABASE_SECRET_KEY = "sb_secret_..."
+GROQ_API_KEY = "your Groq key"
+GROQ_MODEL = "openai/gpt-oss-20b"
+```
+
+The publishable (or legacy anon) key is for Auth. The Supabase secret/service-role key is server-side only and never belongs in browser code or a public repository. `research/` includes source and derived research material and is excluded from Git; verify it remains absent from staging. Review [security and privacy](docs/security.md) before sharing the app.
+
+## Export Studio
+
+Open **Export NPC** from an NPC interaction or the navigation. Guests are asked to use Developer Access; the selected NPC is retained through authentication, while guest messages and memories are not migrated. A verified developer can edit the template's identity, personality, backstory, style, game setting, boundaries, memory capabilities, initial trust, and bounded relationship rules. **Reset to Original** resets that NPC's draft. Preview and temporary dialogue are isolated to the Streamlit session and do not modify the public demonstration character or Supabase memory.
+
+Downloads are generated on the server only after authorization:
+
+- JSON character configuration, with schema version and capability/rule settings.
+- Reusable text system prompt containing character information only.
+- ZIP with config, schema, relationship rules, original synthetic examples, portable runtime, setup example, and a pending-license notice.
+
+Exports contain no conversation data, player memories, keys, tokens, or held-out evaluation scenarios. Licensing terms are pending; this package does not grant commercial use or redistribution rights.
+
+## Portable runtime
+
+The ZIP provides a Groq-backed Python runtime that is separate from Streamlit and Supabase. It includes in-memory and SQLite stores scoped by both player ID and NPC ID, bounded inputs, structured memory validation, relationship updates, and a command-line example. Install its `requirements.txt`, configure `GROQ_API_KEY` privately using `.env.example` as a checklist, then run `python example.py`. The example makes live Groq calls and checks recall across a reopened SQLite database; live service behavior has not been verified here. The offline tests use an injected fake provider to verify memory persistence and isolation.
+
+Call the engine from a trusted game backend:
+
+```python
+result = engine.respond(
+    player_id=authenticated_game_player_id,
+    npc_id="merchant_01",
+    player_message="I will return the silver key tomorrow.",
+    game_context={"verified_events": []},
+)
+# result: response, memory_events, relationship, trust_score_change
+```
+
+The caller must derive the player ID from its authenticated game session. Only a trusted backend may supply verified game events; do not expose the runtime directly to an untrusted client. This is an engine-agnostic Python component, not a Unity/Unreal plugin or HTTP service. To integrate Unity or Unreal, host it behind a separately authenticated game backend/API. A REST API and engine-specific SDKs are future work. See [portable runtime notes](docs/portable_runtime.md).
+
+## Architecture and evaluation
+
+- `agent/`: shared Groq turn preparation, structured responses, memory and relationship validation.
+- `services/interfaces.py`: shared store contract; `GuestMemoryStore` uses the current Streamlit session, and `SupabaseMemoryStore` binds persistent operations to a verified Auth UUID.
+- `portable_runtime/`: standalone Python runtime and SQLite/in-memory storage.
+- `views/export_studio.py` and `services/exporting.py`: session-local customization and access-checked downloads.
+- `database/schema.sql`: Supabase schema, RLS and server-only write functions for authenticated player data.
+- `tests/`: offline tests. `research/` is not used by app/runtime.
+
+Player messages and selected memories are sent to Groq for response generation. Authenticated player state persists in Supabase and can be erased from Settings. Guests have temporary server-side session state. The survey site and its responses are separate and are not imported or included in any export. The project has not been evaluated with survey participants for Guest Mode or NPC exports.
+
+## Checks
 
 ```powershell
 python scripts/validate_dataset.py
-python -m pytest -q
-python -m compileall -q agent services views components app.py
+python -m pytest -q tests
+python -m compileall -q app.py agent services views components portable_runtime tests
 ```
 
-These are offline structural/unit checks. Live Auth, database and Groq behavior requires service credentials and must be tested with a separate test account. The 15 held-out scenarios are reserved for a documented evaluation and are not included in production prompts. See [docs/agent_testing.md](docs/agent_testing.md).
+These offline checks do not verify live Groq, Supabase Auth, hosted secrets, or Streamlit deployment. Read [deployment instructions](STREAMLIT_DEPLOYMENT.md) before pushing.
 
-## Important limitations
+## Limitations and next steps
 
-- Player statements are stored as reported evidence, never as independently verified facts. The app has no game engine to verify quest, promise, debt or betrayal outcomes.
-- The only current trust change is a deterministic -3 for a direct, non-negated attempt to access another player's private data. Other reported actions do not change trust.
-- Trust is a fictional mechanic, not a psychological measure.
-- Model output is validated before storage, but an LLM can still produce poor dialogue. Complete the held-out evaluation and human review before relying on the prototype in a study or public demo.
-- No live service credentials are part of this repository. Live end-to-end testing and hosted deployment are not claimed as completed.
+- Session-state guest data can reset as described above; it is not recoverable across sessions.
+- Groq availability/model configuration is required for actual dialogue. The provider call can fail; no scripted dialogue fallback is used.
+- Relationship trust changes require backend-verified game events, except the app's existing deterministic direct-access event rule. The prototype has no game engine to verify quests or promises.
+- The ZIP runs as a Python component. It is not a hosted service or turnkey Unity/Unreal integration.
+- Live auth, live Groq, deployment, and user acceptance testing remain manual tasks.
+- The research evaluation should be completed and reviewed before making study or production claims.
