@@ -126,7 +126,7 @@ def render_interaction_room(characters: dict, identity: VerifiedPlayer | None, s
         st.caption(f"Turn saved. New memory records: {notice['memories_saved']}." + (" Relationship updated." if notice["relationship_updated"] else ""))
         st.session_state.pop("turn_notice", None)
     if getattr(store, "is_guest", False):
-        st.info("Guest memory is temporary in this session only. Conversations and memories are sent to Groq for AI replies, but are not written to Supabase or disk.")
+        st.info("Guest memory is temporary in this session only. All NPC responses are AI-generated. Log in to unlock persistent memory, advanced features, and NPC export tools.")
     else:
         st.caption("Conversation and memory records are stored in Supabase. The current message and retrieved context are sent to Groq for the NPC reply.")
 
