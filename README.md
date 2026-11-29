@@ -1,4 +1,4 @@
-EchoNPC
+# EchoNPC
 
 **Every choice leaves an echo.** EchoNPC is a medieval fantasy demo where players talk with three AI characters: Aldric, Sir Valen and Lyra. The characters can remember important details, react to past choices and change their relationship with each player.
 
@@ -58,10 +58,3 @@ These checks do not test live Groq, Supabase, ElevenLabs or the deployed website
 
 EchoNPC is a prototype, not a finished commercial game. Guest data can disappear when a session ends. Live service setup and deployment must be verified by the project owner. The portable runtime is a Python component; Unity or Unreal integration would need a separate authenticated game backend.
 
-
-- Session-state guest data can reset as described above; it is not recoverable across sessions.
-- Groq availability/model configuration is required for actual dialogue. The provider call can fail; no scripted dialogue fallback is used.
-- Relationship trust changes require backend-verified game events, except the app's existing deterministic direct-access event rule. The prototype has no game engine to verify quests or promises.
-- The ZIP runs as a Python component. It is not a hosted service or turnkey Unity/Unreal integration.
-- Live auth, live Groq, deployment, and user acceptance testing remain manual tasks.
-- The research evaluation should be completed and reviewed before making study or production claims.
