@@ -19,6 +19,10 @@ DESTINATIONS = {
 
 
 def go(page: str) -> None:
+    if page == "Player Profile":
+        st.session_state.auth_return_page = page
+    else:
+        st.session_state.pop("auth_return_page", None)
     st.session_state.page = page
 
 
@@ -66,6 +70,8 @@ def render_navigation() -> None:
                     st.button(f"{icon}  {label}", key="nav_exit_guest", on_click=_exit_guest, width="stretch")
                 elif page == "NPC Export Studio":
                     st.button(f"{icon}  {label}", key="nav_export", type="primary" if st.session_state.page == page else "secondary", on_click=_open_export, width="stretch")
+                elif page == "Player Profile":
+                    st.button(f"{icon}  {label}", key="nav_developer_access", type="primary" if st.session_state.page == page else "secondary", on_click=_open_developer_access, width="stretch")
                 else:
                     st.button(f"{icon}  {label}", key=f"nav_{page}", type="primary" if st.session_state.page == page else "secondary", on_click=go, args=(page,), width="stretch")
     player = st.session_state.get("player")
@@ -77,7 +83,13 @@ def render_navigation() -> None:
 
 def _open_export() -> None:
     st.session_state.pending_export_npc = st.session_state.get("selected_npc", "merchant_01")
+    st.session_state.auth_return_page = "NPC Export Studio"
     st.session_state.page = "NPC Export Studio"
+
+
+def _open_developer_access() -> None:
+    st.session_state.auth_return_page = "Player Profile"
+    st.session_state.page = "Player Profile"
 
 
 def _exit_guest() -> None:
@@ -96,7 +108,7 @@ def _clear_game_session() -> None:
         "guest_session", "auth_tokens", "verified_player", "player", "active_conversation_ids",
         "pending_turn", "pending_profile_alias", "pending_export_npc", "pending_export_config",
         "export_drafts", "export_preview", "export_test_state", "export_studio_initialized", "map_selected", "turn_notice",
-        "export_access_notice", "guest_mode_notice",
+        "export_access_notice", "auth_return_page", "guest_mode_notice",
     ):
         st.session_state.pop(key, None)
 
@@ -107,4 +119,3 @@ def render_scene_fade() -> None:
 
 def render_footer() -> None:
     st.markdown('<footer class="game-footer"><span>ECHONPC · A MEMORY SYSTEM PROTOTYPE</span><span>AI and storage require configured Groq and Supabase credentials.</span></footer>', unsafe_allow_html=True)
-

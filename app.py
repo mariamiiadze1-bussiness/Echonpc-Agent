@@ -62,8 +62,11 @@ if tokens:
         identity, refreshed = verify_session(tokens)
         st.session_state.auth_tokens = refreshed.as_dict()
         finish_pending_profile_alias(identity)
+        auth_destination = st.session_state.pop("auth_return_page", None)
         if st.session_state.get("pending_export_npc"):
             st.session_state.page = "NPC Export Studio"
+        elif auth_destination in {"Player Profile", "NPC Export Studio"}:
+            st.session_state.page = auth_destination
         current_player = st.session_state.get("player") or {}
         if current_player.get("user_id") != identity.user_id:
             try:
@@ -122,4 +125,3 @@ else:
         st.session_state.page = "World Map"
         st.rerun()
     render_footer()
-

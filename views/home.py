@@ -47,6 +47,7 @@ def _enter_guest() -> None:
 
 
 def _open_developer() -> None:
+    st.session_state.auth_return_page = "Player Profile"
     st.session_state.page = "Player Profile"
 
 

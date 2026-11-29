@@ -24,9 +24,6 @@ def render_memory_journal(characters: dict, identity: VerifiedPlayer | None, sto
         st.info("Enter as a guest for a temporary journal, or use Developer Access for persistent memories.")
         st.button("Developer Access", on_click=go, args=("Player Profile",), key="journal_auth_link")
         return
-    if getattr(store, "is_guest", False):
-        st.info("This journal contains temporary guest memories. They are held only in this session and may disappear when it ends. Conversation text is sent to Groq for AI replies.")
-
     npc_options = {"All characters": None, **{profile["name"]: profile["npc_id"] for profile in characters.values()}}
     c1, c2, c3 = st.columns([1, 1, 1.5])
     with c1:
@@ -118,6 +115,9 @@ def render_memory_journal(characters: dict, identity: VerifiedPlayer | None, sto
                         st.text(item["content"])
                 except DatabaseUnavailable as exc:
                     st.error(str(exc))
+
+    if getattr(store, "is_guest", False):
+        st.info("This journal contains temporary guest memories. They are held only in this session and may disappear when it ends. Conversation text is sent to Groq for AI replies.")
 
 
 def _format_time(value: str | None) -> str:

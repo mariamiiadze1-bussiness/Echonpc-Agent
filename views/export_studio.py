@@ -13,6 +13,8 @@ from services.exporting import (
     NPC_MEMORY_CATEGORIES, build_character_payload, build_export_files, build_system_prompt,
     build_zip, default_export_config, memory_types_for, validate_export_config,
 )
+from views.access_gate import render_access_gate
+from views.authentication import _render_sign_in_or_register
 
 
 def render_export_studio(identity: VerifiedPlayer | None, characters: dict[str, dict[str, Any]]) -> None:
@@ -240,50 +242,6 @@ def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9_-]+", "-", value.casefold()).strip("-") or "npc"
 
 
-def _open_developer() -> None:
-    st.session_state.export_access_notice = True
-    st.session_state.page = "Player Profile"
-
-
-def _return_to_world_map() -> None:
-    # Choosing to leave cancels only the deferred export destination. Guest play remains intact.
-    st.session_state.pop("pending_export_npc", None)
-    st.session_state.pop("export_access_notice", None)
-    st.session_state.page = "World Map"
-
-
 def _render_guest_access_restriction() -> None:
-    """Render inert, generic preview markup; no character data or export files are built."""
-    preview = """<div class="export-gate-preview" aria-hidden="true">
-      <div class="export-preview-top"><div><span>DEVELOPER ACCESS · CHARACTER WORKSHOP</span><h2>NPC Export Studio</h2></div><div class="export-preview-badge">DRAFT · SESSION ONLY</div></div>
-      <div class="export-preview-rule"></div>
-      <div class="export-preview-columns">
-        <section><h3>Character identity</h3>
-          <label>Character name</label><div class="export-preview-field">Your character name</div>
-          <label>Character role</label><div class="export-preview-field">A role in your world</div>
-          <label>Personality description</label><div class="export-preview-field export-preview-tall">Describe the personality and manner of your NPC…</div>
-          <label>Backstory</label><div class="export-preview-field export-preview-tall">Write a fictional history for your character…</div>
-        </section>
-        <section><h3>Memory capabilities</h3>
-          <div class="export-preview-check">◈ &nbsp; Conversation memory</div><div class="export-preview-check">◈ &nbsp; Player decisions</div>
-          <div class="export-preview-check">◈ &nbsp; Promises and quests</div><div class="export-preview-check">◈ &nbsp; Relationship history</div>
-          <label>Initial trust score</label><div class="export-preview-range"><i></i></div>
-          <div class="export-preview-rule"></div><div class="export-preview-download">⬇ &nbsp; Download character package</div>
-        </section>
-      </div>
-    </div>"""
-    with st.container(key="export-gate-shell"):
-        st.markdown(preview, unsafe_allow_html=True)
-        with st.container(key="export-gate-overlay"):
-            st.markdown("""<div class="export-gate-message">
-              <svg class="export-gate-lock" viewBox="0 0 32 32" aria-hidden="true"><rect x="6.5" y="13" width="19" height="15" rx="2"/><path d="M10 13V9a6 6 0 0 1 12 0v4M16 19v4"/></svg>
-              <h2>Developer Access Required</h2>
-              <p>Unlock the ability to customize, configure and export your own intelligent NPCs. Sign in or create an account to access the Developer Export Studio.</p>
-            </div>""", unsafe_allow_html=True)
-            with st.container(key="export-gate-actions"):
-                left, right = st.columns(2, gap="small")
-                with left:
-                    st.button("Go to Developer Access", key="export_gate_developer_access", type="primary", on_click=_open_developer, width="stretch")
-                with right:
-                    st.button("Return to World Map", key="export_gate_return_map", on_click=_return_to_world_map, width="stretch")
-
+    """Render inert generic preview markup; no character data or export files are built."""
+    render_access_gate("export", _render_sign_in_or_register)
