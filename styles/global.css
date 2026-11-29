@@ -263,6 +263,7 @@ body { overflow:hidden; }
 .st-key-conversation-history [data-testid="stVerticalBlockBorderWrapper"] { height:100%; overflow-y:auto; scrollbar-color:#8c7140 #111714; }
 .map-selected { min-height:1.25rem; margin:.2rem 0; }
 [data-testid="stExpander"] summary { font-size:var(--reader-font-size); }
+.st-key-_reader_font_size_widget { max-width:210px; }
 
 /* Keep the interaction room on compact desktop screens without clipping text. */
 @media (max-height: 760px) and (min-width: 651px) {
