@@ -18,11 +18,11 @@ LOCATIONS = [
 
 
 def render_world_map() -> None:
-    map_path = ROOT / "assets" / "branding" / "realm-map.svg"
-    map_svg = map_path.read_text(encoding="utf-8") if map_path.exists() else ""
-    encoded = base64.b64encode(map_svg.encode("utf-8")).decode("ascii") if map_svg else ""
+    map_path = ROOT / "assets" / "branding" / "realm-map-painted.jpg"
+    map_art = map_path.read_bytes() if map_path.exists() else b""
+    encoded = base64.b64encode(map_art).decode("ascii") if map_art else ""
     if encoded:
-        st.markdown(f"<style>.st-key-world-map-layout{{--realm-map-art:url('data:image/svg+xml;base64,{encoded}');background-image:var(--realm-map-art);background-position:center;background-size:cover}}</style>", unsafe_allow_html=True)
+        st.markdown(f"<style>.st-key-world-map-layout{{--realm-map-art:url('data:image/jpeg;base64,{encoded}');background-image:var(--realm-map-art);background-position:center;background-size:cover}}</style>", unsafe_allow_html=True)
     st.markdown('<div class="map-heading"><div><div class="eyebrow">CHOOSE YOUR DESTINATION</div><h1>The Realm of Echoes</h1></div><span>✦ &nbsp; FIVE PATHS AWAIT</span></div>', unsafe_allow_html=True)
 
     with st.container(key="world-map-layout"):
