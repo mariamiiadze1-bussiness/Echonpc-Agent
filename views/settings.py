@@ -27,6 +27,19 @@ def render_settings(identity: VerifiedPlayer | None, store: MemoryStore | None) 
     else:
         st.markdown("<div class='privacy-card'><strong>Developer account data</strong><br>Supabase Auth verifies your account. EchoNPC stores your alias, conversations, sourced memory records and relationship scores in your Supabase project. The conversation and retrieved memories needed for a reply are sent to Groq. If NPC voice is used, the generated NPC reply text is sent to ElevenLabs for speech; the app does not send memory records or prompts directly to ElevenLabs, although a reply may reflect prior conversation context. Your Auth email is not included in prompts. There is no automatic expiry configured: data remains until you reset it here, it is deleted from the Supabase project, or the project is removed. Do not enter real-world secrets or sensitive personal information.</div>", unsafe_allow_html=True)
     st.caption("The relationships are fictional game mechanics, not psychological measurements. Survey responses and researcher contact details are not used by this app.")
+    st.markdown("### Reading text size")
+    st.caption("Adjust regular reading text across EchoNPC. Headings and navigation keep their current style. This preference lasts for this session.")
+    st.session_state.setdefault("_reader_font_size_widget", st.session_state.get("reader_font_size_px", 17))
+    st.slider(
+        "Body text size",
+        min_value=15,
+        max_value=21,
+        step=1,
+        format="%d px",
+        key="_reader_font_size_widget",
+        on_change=_save_reader_font_size,
+        help="Choose a comfortable size for descriptions, labels and other regular text.",
+    )
     # Streamlit deletes widget-owned state when this page is no longer rendered.
     # Keep the actual preferences under separate, non-widget session keys.
     prepare_voice_preference_widgets(st.session_state)
@@ -81,3 +94,9 @@ def _save_voice_enabled() -> None:
 
 def _save_auto_play() -> None:
     _save_auto_play_preference(st.session_state)
+
+
+def _save_reader_font_size() -> None:
+    st.session_state["reader_font_size_px"] = max(
+        15, min(21, int(st.session_state.get("_reader_font_size_widget", 17)))
+    )

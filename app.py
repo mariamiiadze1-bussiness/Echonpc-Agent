@@ -24,6 +24,7 @@ from views.export_studio import render_export_studio
 from views.world_map import render_world_map
 
 st.set_page_config(page_title="EchoNPC — Every choice leaves an echo", page_icon="✦", layout="wide", initial_sidebar_state="collapsed")
+st.session_state.setdefault("reader_font_size_px", 17)
 
 ROOT = Path(__file__).resolve().parent
 with (ROOT / "styles" / "global.css").open(encoding="utf-8") as css_file:
@@ -41,6 +42,8 @@ for font_name, mime_type, font_format in (
         font_source = f"url(data:{mime_type};base64,{encoded_font}) format('{font_format}')"
         break
 stylesheet = stylesheet.replace("__HEADING_FONT_SOURCE__", font_source)
+reader_font_size_px = max(15, min(21, int(st.session_state.get("reader_font_size_px", 17))))
+stylesheet = stylesheet.replace("__BODY_FONT_SIZE__", f"{reader_font_size_px}px")
 st.markdown("<style>" + stylesheet + "</style>", unsafe_allow_html=True)
 
 load_runtime_secrets()
